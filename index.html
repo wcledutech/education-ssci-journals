@@ -866,14 +866,10 @@
       : t("各项指标与官网一致", "all metrics match the official site");
     return `<div>${t(`官网复核（${escapeHtml(oc.date)}）：`, `Official-site check (${escapeHtml(oc.date)}): `)}${escapeHtml(upd)}${links ? " " + links : ""}</div>`;
   }
+  // Only the official-site re-check line is shown; the older dual-agent audit notes
+  // (核验备注 / "Verification: …") stay in the data and the Excel log but are no longer displayed.
   function tAuditLine(j) {
-    const ocLine = tOfficialCheckLine(j);
-    if (LANG !== "en") {
-      return (j.auditNote ? `<div>核验备注：${escapeHtml(j.auditNote.slice(0, 140))}${j.auditNote.length>140?'…':''}</div>` : "") + ocLine;
-    }
-    const ch = j.auditChanged && j.auditChanged !== "无" ? j.auditChanged : "";
-    if (!j.auditStatus && !ch) return ocLine;
-    return `<div>Verification: ${ch ? `Updated (${escapeHtml(ch)})` : "Verified · No changes"}</div>` + ocLine;
+    return tOfficialCheckLine(j);
   }
   function applyStaticI18n() {
     document.documentElement.lang = LANG === "en" ? "en" : "zh-CN";
