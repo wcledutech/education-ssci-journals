@@ -541,15 +541,15 @@
       <div class="card">
         <div class="flex-between" style="margin-bottom:12px">
           <div>
-            <h2 style="font-size:15px; margin:0 0 3px" data-zh="教育学 14 大主标签子领域全景对比" data-en="Overview of 14 Education Research Subfields">教育学 14 大主标签子领域全景对比</h2>
-            <p class="muted" style="font-size:12px; margin:0" data-zh="按《总表》主标签汇总全部 268 本 SSCI 期刊的分区格局、发文盘子、4 年扩刊率、审稿速度与录用率。点击任意方向可直接钻取查看该方向期刊。" data-en="Aggregated quartile distribution, publication volume, 4-year growth, review speed, and acceptance rates across all 268 SSCI journals. Click any subfield to drill down.">按《总表》主标签汇总全部 268 本 SSCI 期刊的分区格局、发文盘子、4 年扩刊率、审稿速度与录用率。点击任意方向可直接钻取查看该方向期刊。</p>
+            <h2 style="font-size:15px; margin:0 0 3px" data-zh="教育学 14 大研究方向全景对比" data-en="Overview of 14 Education Research Subfields">教育学 14 大研究方向全景对比</h2>
+            <p class="muted" style="font-size:12px; margin:0" data-zh="按《总表》主标签与副标签汇总全部 268 本 SSCI 期刊的分区格局、发文盘子、4 年扩刊率、审稿速度与录用率：副标签属于某方向的期刊（如 ReCALL、CALL、LLT、System 的副标签为教育技术）同时计入该方向，因此各方向合计会超过 268。点击任意方向可直接钻取查看该方向期刊。" data-en="Quartile mix, publication volume, 4-year growth, review speed and acceptance rates across all 268 SSCI journals, grouped by main AND secondary subfield tags: a journal whose secondary tag is a subfield (e.g. ReCALL, CALL, LLT, System → Educational Technology) is counted in that subfield too, so row totals exceed 268. Click any subfield to drill down.">按《总表》主标签与副标签汇总全部 268 本 SSCI 期刊的分区格局、发文盘子、4 年扩刊率、审稿速度与录用率：副标签属于某方向的期刊（如 ReCALL、CALL、LLT、System 的副标签为教育技术）同时计入该方向，因此各方向合计会超过 268。点击任意方向可直接钻取查看该方向期刊。</p>
           </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th data-zh="主标签研究方向" data-en="Primary Subfield">主标签研究方向</th>
+                <th data-zh="研究方向（主+副标签）" data-en="Subfield (main + secondary)">研究方向（主+副标签）</th>
                 <th class="num" data-zh="期刊数" data-en="Journals">期刊数</th>
                 <th class="num" data-zh="Q1 数量 (占比)" data-en="Q1 Count (%)">Q1 数量 (占比)</th>
                 <th class="num" data-zh="JIF 中位数 / 最高" data-en="Median / Max JIF">JIF 中位数 / 最高</th>
@@ -1109,17 +1109,15 @@
     const prevSbDom = document.getElementById("sb-domain").value || "ALL";
     const prevPub = document.getElementById("f-pubgroup").value || "ALL";
 
-    const domains = {};
     const pubGroups = {};
-    J.forEach(j => {
-      domains[j.mainTag] = (domains[j.mainTag] || 0) + 1;
-      pubGroups[j.publisherGroup] = (pubGroups[j.publisherGroup] || 0) + 1;
-    });
-    const domEntries = Object.entries(domains).sort((a,b) => b[1] - a[1]);
+    J.forEach(j => { pubGroups[j.publisherGroup] = (pubGroups[j.publisherGroup] || 0) + 1; });
+    const domEntries = Object.entries(groupByDomain(J))
+      .map(([k, g]) => [k, g.all.length, g.secondary])
+      .sort((a,b) => b[1] - a[1]);
     const pubEntries = Object.entries(pubGroups).sort((a,b) => b[1] - a[1]);
 
     const domOpts = `<option value="ALL">${t(`全部 ${domEntries.length} 大研究方向 (${J.length})`, `All ${domEntries.length} Subfields (${J.length})`)}</option>` +
-      domEntries.map(([k,v]) => `<option value="${escapeHtml(k)}">${escapeHtml(tTag(k))} (${v})</option>`).join("");
+      domEntries.map(([k,v,s]) => `<option value="${escapeHtml(k)}">${escapeHtml(tTag(k))} (${v}${s ? t(` · 含副标签 ${s}`, ` · incl. ${s} secondary`) : ""})</option>`).join("");
     document.getElementById("chart-domain-filter").innerHTML = domOpts;
     document.getElementById("f-domain").innerHTML = domOpts;
     document.getElementById("sb-domain").innerHTML = domOpts;
@@ -1869,13 +1867,27 @@
   }
 
   // ==================== TAB 4: 14 SUB-DOMAINS ====================
-  function renderDomains() {
+  // A journal belongs to a research subfield when its main tag OR its secondary tag is that subfield
+  // (e.g. ReCALL / CALL / LLT / System: main = 语言教育, secondary = 教育技术 → counted in both).
+  // Only the main tags define the subfield list; secondary tags outside it (e.g. 数学教育) add no extra row.
+  function groupByDomain(J) {
     const groups = {};
-    DB.journals.forEach(j => {
-      if (!groups[j.mainTag]) groups[j.mainTag] = [];
-      groups[j.mainTag].push(j);
+    J.forEach(j => {
+      const k = j.mainTag || "其他";
+      if (!groups[k]) groups[k] = { all: [], secondary: 0 };
+      groups[k].all.push(j);
     });
-    const rows = Object.entries(groups).map(([tag, arr]) => {
+    J.forEach(j => {
+      const s = j.subTag;
+      if (s && s !== j.mainTag && groups[s]) { groups[s].all.push(j); groups[s].secondary++; }
+    });
+    return groups;
+  }
+
+  function renderDomains() {
+    const grouped = groupByDomain(DB.journals);
+    const rows = Object.entries(grouped).map(([tag, g]) => {
+      const arr = g.all;
       const q1 = arr.filter(x => x.quartile === "Q1").length;
       const q2 = arr.filter(x => x.quartile === "Q2").length;
       const q3 = arr.filter(x => x.quartile === "Q3").length;
@@ -1888,12 +1900,12 @@
       let g22 = 0, g25 = 0;
       arr.forEach(x => { if (typeof x.pub22 === "number" && x.pub22 > 0 && typeof x.pub25 === "number") { g22 += x.pub22; g25 += x.pub25; } });
       const gPct = g22 > 0 ? ((g25 - g22) / g22 * 100) : null;
-      return { tag, n: arr.length, q1, q2, q3, q4, medJif: median(jifs), maxJif: Math.max(...jifs, 0), medJci: median(jcis), sum25, gPct, medFd: median(fds), medAcc: median(accs) };
+      return { tag, n: arr.length, nSub: g.secondary, q1, q2, q3, q4, medJif: median(jifs), maxJif: Math.max(...jifs, 0), medJci: median(jcis), sum25, gPct, medFd: median(fds), medAcc: median(accs) };
     }).sort((a,b) => b.n - a.n);
 
     document.getElementById("domains-body").innerHTML = rows.map(r => `<tr>
       <td><span class="pill pill-purple" style="font-weight:600">${escapeHtml(tTag(r.tag))}</span></td>
-      <td class="num mono" style="font-weight:700">${r.n}</td>
+      <td class="num mono" style="font-weight:700">${r.n}${r.nSub ? `<div class="muted" style="font-size:10px; font-weight:400">${t(`主 ${r.n - r.nSub} + 副 ${r.nSub}`, `${r.n - r.nSub} main + ${r.nSub} sec.`)}</div>` : ""}</td>
       <td class="num mono">${r.q1} <span class="muted">(${Math.round(r.q1/r.n*100)}%)</span></td>
       <td class="num mono"><b>${r.medJif!=null?r.medJif.toFixed(1):'-'}</b> <span class="muted">/ ${r.maxJif.toFixed(1)}</span></td>
       <td class="num mono">${r.medJci!=null?r.medJci.toFixed(2):'-'}</td>
