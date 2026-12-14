@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教育学 SSCI 268 本期刊全景指标与智能选刊系统</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0b0e14;
+      --card: #121721;
+      --surface: #181f2c;
+      --surface-hover: #1f293b;
+      --border: #252f42;
+      --card-border: #1d2535;
+      --fg: #e6edf3;
+      --muted: #8b949e;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --secondary: #1e2636;
+      --secondary-fg: #cbd5e1;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #a855f7;
+      --chart-3: #06b6d4;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --tooltip-bg: rgba(15, 21, 32, 0.96);
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --surface-hover: #eef2f7;
+      --border: #d8e0ec;
+      --card-border: #e5ebf4;
+      --fg: #0f172a;
+      --muted: #5a677d;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --secondary: #edf2f9;
+      --secondary-fg: #334155;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #7c3aed;
+      --chart-3: #0891b2;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --tooltip-bg: rgba(255, 255, 255, 0.98);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 16px 20px 48px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--card-border);
+      border-radius: 9px; padding: 11px 13px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      background: var(--secondary); color: var(--secondary-fg);
+      border: 1px solid var(--card-border);
+    }
+    .pill-green { background: rgba(34,197,94,0.14); color: var(--success); border-color: rgba(34,197,94,0.3); }
+    .pill-blue { background: rgba(59,130,246,0.14); color: var(--chart-1); border-color: rgba(59,130,246,0.3); }
+    .pill-amber { background: rgba(245,158,11,0.14); color: var(--warning); border-color: rgba(245,158,11,0.3); }
+    .pill-red { background: rgba(239,68,68,0.14); color: var(--error); border-color: rgba(239,68,68,0.3); }
+    .pill-purple { background: rgba(168,85,247,0.14); color: var(--chart-2); border-color: rgba(168,85,247,0.3); }
+
+    .btn, .btn-lang {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.3;
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      background: rgba(20, 184, 166, 0.14);
+      color: #5eead4;
+      transition: all .15s ease; white-space: nowrap; text-decoration: none;
+    }
+    .btn:hover, .btn-lang:hover {
+      background: rgba(20, 184, 166, 0.25);
+      border-color: #2dd4bf;
+      color: #ccfbf1;
+      text-decoration: none;
+    }
+    .btn-primary, .btn-success {
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      background: rgba(20, 184, 166, 0.14);
+      color: #5eead4;
+    }
+    .btn-primary:hover, .btn-success:hover {
+      background: rgba(20, 184, 166, 0.25);
+      border-color: #2dd4bf;
+      color: #ccfbf1;
+    }
+    .btn-active {
+      background: #0f766e;
+      border-color: #2dd4bf;
+      color: #f0fdfa;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.35);
+    }
+    .btn-active:hover {
+      background: #115e59;
+      border-color: #5eead4;
+      color: #ffffff;
+    }
+    [data-theme="light"] .btn,
+    [data-theme="light"] .btn-primary,
+    [data-theme="light"] .btn-success,
+    [data-theme="light"] .btn-lang {
+      background: #eef4f1;
+      border-color: #7c9b90;
+      color: #23473d;
+    }
+    [data-theme="light"] .btn:hover,
+    [data-theme="light"] .btn-primary:hover,
+    [data-theme="light"] .btn-success:hover,
+    [data-theme="light"] .btn-lang:hover {
+      background: #e2eee8;
+      border-color: #23473d;
+      color: #16332b;
+    }
+    [data-theme="light"] .btn-active {
+      background: #23473d;
+      border-color: #16332b;
+      color: #f4f9f6;
+      box-shadow: 0 2px 6px rgba(35, 71, 61, 0.22);
+    }
+    [data-theme="light"] .btn-active:hover {
+      background: #1a372f;
+      border-color: #122923;
+      color: #ffffff;
+    }
+    .btn-sm { padding: 4px 12px; font-size: 12px; gap: 5px; border-radius: 999px; }
+    .btn-icon { padding: 3px 9px; font-size: 12px; gap: 4px; border-radius: 999px; }
+    .lang-svg, .btn-svg { display: block; flex-shrink: 0; }
+
+    .input, .select {
+      background: var(--bg); border: 1px solid var(--border); color: var(--fg);
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--primary); }
+
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; }
+    .header-title { font-size: 21px; font-weight: 700; margin: 8px 0 4px; letter-spacing: -0.01em; }
+    .header-sub { font-size: 13px; color: var(--muted); margin: 0; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--card-border);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 19px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .tabs-bar {
+      display: flex; align-items: center; gap: 22px; margin: 16px 0 14px;
+      border-bottom: 1px solid var(--border); overflow-x: auto; white-space: nowrap; padding: 0 4px;
+    }
+    .tab-btn {
+      background: none; border: none; padding: 8px 2px 10px; font-size: 14px;
+      color: var(--muted); font-weight: 500; border-bottom: 2px solid transparent; transition: all .15s;
+    }
+    .tab-btn:hover { color: var(--fg); }
+    .tab-btn.active { color: var(--fg); font-weight: 600; border-bottom-color: var(--primary); }
+
+    .grid-3 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .hidden { display: none !important; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .flex-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; max-height: 70vh; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    thead th {
+      position: sticky; top: 0; z-index: 5; background: var(--surface);
+      color: var(--muted); font-weight: 600; text-align: left;
+      padding: 10px 9px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { color: var(--primary); }
+    tbody tr { border-bottom: 1px solid var(--card-border); transition: background .1s; }
+    tbody tr:hover { background: var(--surface-hover); }
+    tbody td { padding: 8px 9px; vertical-align: middle; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Sparkbars */
+    .spark { display: inline-flex; align-items: flex-end; gap: 2px; height: 22px; vertical-align: middle; }
+    .spark-bar { width: 6px; border-radius: 2px 2px 0 0; background: var(--primary); opacity: .82; }
+
+    /* Chart tooltip */
+    #chart-tooltip {
+      position: fixed; pointer-events: none; z-index: 999;
+      background: var(--tooltip-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 12px;
+      box-shadow: var(--shadow); max-width: 310px; display: none;
+    }
+    svg text { font-size: 12px; }
+    .bubble { cursor: pointer; transition: opacity .15s, stroke-width .15s; }
+    .bubble:hover { opacity: 1 !important; stroke: #ffffff !important; stroke-width: 2.2 !important; }
+
+    /* Modal & Drawer */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 1000;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .compare-drawer {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+      background: var(--card); border-top: 2px solid var(--primary);
+      box-shadow: 0 -8px 30px rgba(0,0,0,0.45); padding: 14px 20px;
+      max-height: 55vh; overflow-y: auto;
+    }
+    .dropzone {
+      border: 2px dashed var(--border); border-radius: 12px; padding: 28px 20px;
+      text-align: center; background: var(--bg); transition: all .2s; cursor: pointer;
+    }
+    .dropzone.dragover { border-color: var(--primary); background: rgba(59,130,246,0.08); }
+    .bar-track { height: 8px; background: var(--surface); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 1200; pointer-events: none;
+      background: var(--card); border: 1px solid var(--success); color: var(--fg);
+      padding: 10px 16px; border-radius: 10px; font-size: 13px; box-shadow: var(--shadow);
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 10px 10px 40px; }
+      .grid-4 { grid-template-columns: 1fr; }
+      .header-title { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+  <div id="chart-tooltip"></div>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header class="card">
+      <div class="header-top">
+        <div style="min-width:0; flex:1">
+          <div class="flex-wrap">
+            <span class="pill pill-blue" id="meta-version-pill">JCR 2025 (2026版)</span>
+            <span class="pill pill-green" id="meta-freshness-pill">数据核验时间：2026-12-14</span>
+          </div>
+          <h1 class="header-title" id="main-title">教育学 268 本 SSCI 期刊：多维指标监测与智能选刊系统</h1>
+        </div>
+        <div class="flex-wrap">
+          <button class="btn" onclick="switchTab('update')">
+            <svg class="btn-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-zh="季度导入更新" data-en="Quarterly Update">季度导入更新</span>
+          </button>
+          <button class="btn" onclick="exportExcel()">
+            <svg class="btn-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span data-zh="导出最新 Excel" data-en="Export Excel">导出最新 Excel</span>
+          </button>
+          <button class="btn" id="btn-compare-toggle" onclick="toggleCompareDrawer()">
+            <svg class="btn-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"/><path d="M5 7h14"/><path d="M3 14l2-7 2 7a2 2 0 0 1-4 0Z"/><path d="M17 14l2-7 2 7a2 2 0 0 1-4 0Z"/></svg>
+            <span><span data-zh="对比池 (" data-en="Compare (">对比池 (</span><span id="compare-count">0</span>)</span>
+          </button>
+          <button class="btn" onclick="toggleTheme()" id="btn-theme">浅色</button>
+          <button class="btn btn-lang" id="btn-lang" onclick="toggleLang()" title="切换中/英文界面 / Switch Chinese & English">
+            <svg class="lang-svg" width="32" height="16" viewBox="0 0 32 16" aria-hidden="true">
+              <rect x="0" y="0" width="15" height="16" rx="2.2" fill="currentColor"></rect>
+              <rect x="17" y="0" width="15" height="16" rx="2.2" fill="currentColor"></rect>
+              <text x="7.5" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg)">A</text>
+              <text x="24.5" y="11.8" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--bg)">文</text>
+            </svg>
+            <span id="btn-lang-text">English</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5-CARD KPI STRIP -->
+      <div class="kpi-grid" id="kpi-strip"></div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="tabs-bar">
+      <button id="tab-quadrant" class="tab-btn active" onclick="switchTab('quadrant')" data-zh="生态四象限与散点图" data-en="Quadrant & Scatter">生态四象限与散点图</button>
+      <button id="tab-table" class="tab-btn" onclick="switchTab('table')">268 刊完整证据总表</button>
+      <button id="tab-sandbox" class="tab-btn" onclick="switchTab('sandbox')" data-zh="智能选刊与权重模拟器" data-en="Journal Selector & Weights">智能选刊与权重模拟器</button>
+      <button id="tab-domains" class="tab-btn" onclick="switchTab('domains')" data-zh="14 大子领域全景对比" data-en="14 Subfields Overview">14 大子领域全景对比</button>
+      <button id="tab-update" class="tab-btn" onclick="switchTab('update')" data-zh="季度更新与版本中心" data-en="Quarterly Updates & Versions">季度更新与版本中心</button>
+    </nav>
+
+    <!-- TAB 1: QUADRANT & SCATTER -->
+    <section id="panel-quadrant">
+      <div class="grid-3">
+        <!-- Chart Panel -->
+        <div class="card" style="min-width:0">
+          <div class="flex-between" style="margin-bottom:10px">
+            <div class="flex-wrap">
+              <button id="view-speed" class="btn btn-sm btn-active" onclick="setScatterView('speed')" data-zh="视图 A：JIF vs 初审速度" data-en="View A: JIF vs 1st Decision">视图 A：JIF vs 初审速度</button>
+              <button id="view-acc" class="btn btn-sm" onclick="setScatterView('acc')" data-zh="视图 B：录用率 vs JIF" data-en="View B: Acceptance vs JIF">视图 B：录用率 vs JIF</button>
+              <button id="view-growth" class="btn btn-sm" onclick="setScatterView('growth')" data-zh="视图 C：发文规模 vs 扩刊率" data-en="View C: Volume vs Growth">视图 C：发文规模 vs 扩刊率</button>
+              <button id="view-jci" class="btn btn-sm" onclick="setScatterView('jci')" data-zh="视图 D：JCI vs JIF 归一化" data-en="View D: JCI vs JIF">视图 D：JCI vs JIF 归一化</button>
+            </div>
+            <span class="muted" style="font-size:12px" data-zh="点击任意气泡查看深度档案 · 气泡大小 = 2025 发文量" data-en="Click any bubble for full profile · Size = 2025 Volume">点击任意气泡查看深度档案 · 气泡大小 = 2025 发文量</span>
+          </div>
+
+          <!-- Chart sub-filters -->
+          <div class="flex-between" style="padding:8px 10px; background:var(--bg); border:1px solid var(--card-border); border-radius:8px; margin-bottom:10px">
+            <div class="flex-wrap">
+              <span class="muted" style="font-size:12px" data-zh="聚焦分区：" data-en="Quartile:">聚焦分区：</span>
+              <button class="btn btn-sm btn-active" data-cq="ALL" onclick="setChartQuartile('ALL')" data-zh="全部" data-en="All">全部</button>
+              <button class="btn btn-sm" data-cq="Q1" onclick="setChartQuartile('Q1')">Q1</button>
+              <button class="btn btn-sm" data-cq="Q2" onclick="setChartQuartile('Q2')">Q2</button>
+              <button class="btn btn-sm" data-cq="Q3Q4" onclick="setChartQuartile('Q3Q4')">Q3 / Q4</button>
+              <select id="chart-domain-filter" class="select" onchange="renderScatter()"></select>
+            </div>
+            <div class="flex-wrap" style="font-size:12px">
+              <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer">
+                <input type="checkbox" id="chart-log-toggle" checked onchange="renderScatter()" /> <span data-zh="对数缩放防拥挤" data-en="Log scale (anti-overlap)">对数缩放防拥挤</span>
+              </label>
+              <span class="muted" id="chart-shown-count"></span>
+            </div>
+          </div>
+
+          <p id="scatter-desc" class="muted" style="font-size:12px; margin:0 0 8px"></p>
+
+          <div style="width:100%; overflow-x:auto">
+            <svg id="scatter-svg" viewBox="0 0 760 470" style="width:100%; min-width:560px; height:auto; display:block"></svg>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex-wrap" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--card-border); font-size:12px; color:var(--muted); gap:16px">
+            <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:50%;background:var(--success);display:inline-block"></span><span data-zh="Q1 顶刊梯队" data-en="Q1 Top Tier">Q1 顶刊梯队</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:50%;background:var(--chart-1);display:inline-block"></span><span data-zh="Q2 骨干梯队" data-en="Q2 Core Tier">Q2 骨干梯队</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:50%;background:var(--warning);display:inline-block"></span><span data-zh="Q3 / Q4 基础与稳健梯队" data-en="Q3 / Q4 Foundational Tier">Q3 / Q4 基础与稳健梯队</span></span>
+            <span class="muted" style="margin-left:auto" data-zh="虚线 = 当前样本中位数分界线" data-en="Dashed lines = Sample medians">虚线 = 当前样本中位数分界线</span>
+          </div>
+        </div>
+
+        <!-- Detail Inspector Card -->
+        <div class="card" style="min-width:0; display:flex; flex-direction:column; gap:12px">
+          <div class="flex-between">
+            <span style="font-size:13px; font-weight:600" data-zh="期刊深度档案" data-en="Journal Profile">期刊深度档案</span>
+            <select id="detail-select" class="select" style="max-width:210px" onchange="selectJournal(Number(this.value))"></select>
+          </div>
+          <div id="detail-card" style="display:flex; flex-direction:column; gap:10px"></div>
+        </div>
+      </div>
+
+      <!-- 4 Quadrant Explanation Cards -->
+      <div class="grid-4" id="quadrant-cards" style="margin-top:14px"></div>
+    </section>
+
+    <!-- TAB 2: FULL TABLE -->
+    <section id="panel-table" class="hidden">
+      <div class="card" style="margin-bottom:12px">
+        <div class="flex-wrap" style="margin-bottom:10px">
+          <input id="f-search" class="input" style="width:240px" placeholder="搜索刊名 / 简称 / ISSN / 出版社 / 字数..." data-zh-ph="搜索刊名 / 简称 / ISSN / 出版社 / 字数..." data-en-ph="Search title / abbr / ISSN / publisher / word limit..." oninput="renderTable()" />
+          <select id="f-quartile" class="select" onchange="renderTable()">
+            <option value="ALL" data-zh="全部分区 (Q1–Q4)" data-en="All Quartiles (Q1–Q4)">全部分区 (Q1–Q4)</option>
+            <option value="Q1" data-zh="仅 Q1" data-en="Q1 Only">仅 Q1</option>
+            <option value="Q2" data-zh="仅 Q2" data-en="Q2 Only">仅 Q2</option>
+            <option value="Q3" data-zh="仅 Q3" data-en="Q3 Only">仅 Q3</option>
+            <option value="Q4" data-zh="仅 Q4" data-en="Q4 Only">仅 Q4</option>
+          </select>
+          <select id="f-domain" class="select" onchange="renderTable()"></select>
+          <select id="f-pubgroup" class="select" onchange="renderTable()"></select>
+          <select id="f-speed" class="select" onchange="renderTable()">
+            <option value="ALL" data-zh="初审速度：不限" data-en="1st Decision: Any">初审速度：不限</option>
+            <option value="7" data-zh="初审 ≤ 7 天 (极速)" data-en="1st Decision ≤ 7d (Fast)">初审 ≤ 7 天 (极速)</option>
+            <option value="14" data-zh="初审 ≤ 14 天" data-en="1st Decision ≤ 14d">初审 ≤ 14 天</option>
+            <option value="30" data-zh="初审 ≤ 30 天" data-en="1st Decision ≤ 30d">初审 ≤ 30 天</option>
+            <option value="60" data-zh="初审 ≤ 60 天" data-en="1st Decision ≤ 60d">初审 ≤ 60 天</option>
+          </select>
+          <select id="f-acc" class="select" onchange="renderTable()">
+            <option value="ALL" data-zh="录用率：不限" data-en="Acceptance: Any">录用率：不限</option>
+            <option value="HAS" data-zh="仅看已官方披露" data-en="Disclosed Only">仅看已官方披露</option>
+            <option value="10" data-zh="录用率 ≥ 10%" data-en="Acceptance ≥ 10%">录用率 ≥ 10%</option>
+            <option value="15" data-zh="录用率 ≥ 15%" data-en="Acceptance ≥ 15%">录用率 ≥ 15%</option>
+            <option value="20" data-zh="录用率 ≥ 20%" data-en="Acceptance ≥ 20%">录用率 ≥ 20%</option>
+          </select>
+          <select id="f-vol" class="select" onchange="renderTable()">
+            <option value="ALL" data-zh="2025 发文：不限" data-en="2025 Volume: Any">2025 发文：不限</option>
+            <option value="50" data-zh="2025 发文 ≥ 50 篇" data-en="2025 Volume ≥ 50">2025 发文 ≥ 50 篇</option>
+            <option value="100" data-zh="2025 发文 ≥ 100 篇" data-en="2025 Volume ≥ 100">2025 发文 ≥ 100 篇</option>
+            <option value="GROW" data-zh="近 4 年明显扩刊 (≥+20%)" data-en="Expanding 4-Yr (≥+20%)">近 4 年明显扩刊 (≥+20%)</option>
+          </select>
+        </div>
+        <div class="flex-between">
+          <div class="flex-wrap">
+            <label style="font-size:12px; display:inline-flex; align-items:center; gap:6px">
+              <span data-zh="📝 我的稿件字数适配：" data-en="📝 Manuscript Length:">📝 我的稿件字数适配：</span>
+              <input id="f-mywords" type="number" min="0" step="500" class="input mono" style="width:110px" placeholder="如 8500" data-zh-ph="如 8500" data-en-ph="e.g. 8500" oninput="renderTable()" />
+              <span class="muted" data-zh="词（自动筛出上限够用或无限制期刊）" data-en="words (matches generous or unlimited journals)">词（自动筛出上限够用或无限制期刊）</span>
+            </label>
+            <label style="font-size:12px; display:inline-flex; align-items:center; gap:5px; cursor:pointer; margin-left:8px">
+              <input type="checkbox" id="f-fav-only" onchange="renderTable()" /> <span data-zh="⭐ 仅看收藏夹 (" data-en="⭐ Favorites Only (">⭐ 仅看收藏夹 (</span><span id="fav-count">0</span>)
+            </label>
+          </div>
+          <div class="flex-wrap">
+            <span class="muted" style="font-size:12px" id="table-match-info"></span>
+            <button class="btn btn-sm" onclick="resetTableFilters()" data-zh="重置筛选" data-en="Reset Filters">重置筛选</button>
+            <button class="btn btn-sm btn-success" onclick="openEditModal(null)" data-zh="+ 新增期刊" data-en="+ Add Journal">+ 新增期刊</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0; overflow:hidden">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px">#</th>
+                <th class="sortable" onclick="sortTable('name')"><span data-zh="期刊名称 / 简称" data-en="Journal Title / Abbr">期刊名称 / 简称</span> <span id="sort-name"></span></th>
+                <th class="sortable num" onclick="sortTable('jif')">2025 JIF <span id="sort-jif"></span></th>
+                <th class="sortable" onclick="sortTable('quartile')"><span data-zh="分区" data-en="Quartile">分区</span> <span id="sort-quartile"></span></th>
+                <th class="sortable num" onclick="sortTable('jci')">JCI <span id="sort-jci"></span></th>
+                <th data-zh="研究方向 (主/副标签)" data-en="Research Field (Main / Sub)">研究方向 (主/副标签)</th>
+                <th class="sortable num" onclick="sortTable('pub25Num')"><span data-zh="2025发文 & 趋势" data-en="2025/26 Vol & Trend">2025发文 &amp; 趋势</span> <span id="sort-pub25Num"></span></th>
+                <th class="sortable num" onclick="sortTable('firstDecision')"><span data-zh="初审(天)" data-en="1st Dec(d)">初审(天)</span> <span id="sort-firstDecision"></span></th>
+                <th class="sortable num" onclick="sortTable('reviewTime')"><span data-zh="外审(天)" data-en="Review(d)">外审(天)</span> <span id="sort-reviewTime"></span></th>
+                <th class="sortable num" onclick="sortTable('subToAcc')"><span data-zh="录用(天)" data-en="Sub→Acc(d)">录用(天)</span> <span id="sort-subToAcc"></span></th>
+                <th class="sortable num" onclick="sortTable('accRate')"><span data-zh="录用率" data-en="Acc Rate">录用率</span> <span id="sort-accRate"></span></th>
+                <th class="sortable" onclick="sortTable('wlMaxEst')"><span data-zh="字数限制" data-en="Word Limit">字数限制</span> <span id="sort-wlMaxEst"></span></th>
+                <th data-zh="投稿系统 / 出版社" data-en="System / Publisher">投稿系统 / 出版社</th>
+                <th style="text-align:center" data-zh="操作" data-en="Actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WEIGHT SIMULATOR -->
+    <section id="panel-sandbox" class="hidden">
+      <div class="grid-3">
+        <div class="card" style="display:flex; flex-direction:column; gap:14px">
+          <div>
+            <h2 style="font-size:15px; margin:0 0 4px" data-zh="智能选刊约束 & 自定义权重" data-en="Submission Constraints & Custom Weights">智能选刊约束 &amp; 自定义权重</h2>
+            <p class="muted" style="font-size:12px; margin:0" data-zh="设置稿件硬条件并拖动 5 维权重滑块，实时计算最匹配你的 SSCI 投稿梯队。" data-en="Set hard manuscript constraints and adjust the 5-dimension sliders to rank your best-fit SSCI journals.">设置稿件硬条件并拖动 5 维权重滑块，实时计算最匹配你的 SSCI 投稿梯队。</p>
+          </div>
+
+          <div class="subcard" style="display:flex; flex-direction:column; gap:8px">
+            <div style="font-size:12px; font-weight:600" data-zh="一、稿件硬性门槛（可选）" data-en="1. Hard Manuscript Constraints (Optional)">一、稿件硬性门槛（可选）</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+              <label style="font-size:12px">
+                <div class="muted" style="margin-bottom:3px" data-zh="目标分区" data-en="Target Quartile">目标分区</div>
+                <select id="sb-quartile" class="select" style="width:100%" onchange="updateSandbox()">
+                  <option value="ALL" data-zh="不限 (Q1–Q4)" data-en="Any (Q1–Q4)">不限 (Q1–Q4)</option>
+                  <option value="Q1" data-zh="仅 Q1" data-en="Q1 Only">仅 Q1</option>
+                  <option value="Q1Q2">Q1 + Q2</option>
+                  <option value="Q2Q3">Q2 + Q3</option>
+                </select>
+              </label>
+              <label style="font-size:12px">
+                <div class="muted" style="margin-bottom:3px" data-zh="所属研究方向" data-en="Research Subfield">所属研究方向</div>
+                <select id="sb-domain" class="select" style="width:100%" onchange="updateSandbox()"></select>
+              </label>
+              <label style="font-size:12px">
+                <div class="muted" style="margin-bottom:3px" data-zh="我的稿件字数" data-en="Manuscript Word Count">我的稿件字数</div>
+                <input id="sb-words" type="number" step="500" class="input mono" style="width:100%" placeholder="如 8000" data-zh-ph="如 8000" data-en-ph="e.g. 8000" oninput="updateSandbox()" />
+              </label>
+              <label style="font-size:12px">
+                <div class="muted" style="margin-bottom:3px" data-zh="初审天数上限" data-en="Max 1st Decision (days)">初审天数上限</div>
+                <input id="sb-maxfd" type="number" step="5" class="input mono" style="width:100%" placeholder="如 45" data-zh-ph="如 45" data-en-ph="e.g. 45" oninput="updateSandbox()" />
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:12px">
+            <div style="font-weight:600" data-zh="二、5 维偏好权重" data-en="2. 5-Dimension Preference Weights">二、5 维偏好权重</div>
+            <label>
+              <div class="flex-between"><span data-zh="学术影响力 (JIF + JCI)" data-en="Academic Impact (JIF + JCI)">学术影响力 (JIF + JCI)</span><span id="w-impact-val" class="mono" style="font-weight:600">30%</span></div>
+              <input id="w-impact" type="range" min="0" max="60" value="30" style="width:100%; accent-color:var(--primary)" oninput="updateSandbox()" />
+            </label>
+            <label>
+              <div class="flex-between"><span data-zh="审稿响应速度 (初审/外审越快越高)" data-en="Review Speed (Faster = Higher)">审稿响应速度 (初审/外审越快越高)</span><span id="w-speed-val" class="mono" style="font-weight:600">25%</span></div>
+              <input id="w-speed" type="range" min="0" max="60" value="25" style="width:100%; accent-color:var(--primary)" oninput="updateSandbox()" />
+            </label>
+            <label>
+              <div class="flex-between"><span data-zh="录用友好度 (官方录用率越高越高)" data-en="Acceptance Friendliness (Higher = Better)">录用友好度 (官方录用率越高越高)</span><span id="w-acc-val" class="mono" style="font-weight:600">20%</span></div>
+              <input id="w-acc" type="range" min="0" max="60" value="20" style="width:100%; accent-color:var(--primary)" oninput="updateSandbox()" />
+            </label>
+            <label>
+              <div class="flex-between"><span data-zh="发文容量与扩刊红利 (2025量 + 增速)" data-en="Volume & Growth Bonus (2025 Vol + Trend)">发文容量与扩刊红利 (2025量 + 增速)</span><span id="w-vol-val" class="mono" style="font-weight:600">15%</span></div>
+              <input id="w-vol" type="range" min="0" max="60" value="15" style="width:100%; accent-color:var(--primary)" oninput="updateSandbox()" />
+            </label>
+            <label>
+              <div class="flex-between"><span data-zh="字数宽容度 (上限越高/无限制越优)" data-en="Word-Limit Flexibility (Higher / Unlimited)">字数宽容度 (上限越高/无限制越优)</span><span id="w-wl-val" class="mono" style="font-weight:600">10%</span></div>
+              <input id="w-wl" type="range" min="0" max="60" value="10" style="width:100%; accent-color:var(--primary)" oninput="updateSandbox()" />
+            </label>
+          </div>
+
+          <div class="flex-wrap" style="padding-top:10px; border-top:1px solid var(--card-border)">
+            <button class="btn btn-sm" onclick="applyPreset(30,25,20,15,10)" data-zh="默认均衡" data-en="Balanced">默认均衡</button>
+            <button class="btn btn-sm" onclick="applyPreset(15,35,30,15,5)" data-zh="毕业急救 (快审高录)" data-en="Fast Track (Speed + Acc)">毕业急救 (快审高录)</button>
+            <button class="btn btn-sm" onclick="applyPreset(55,15,10,15,5)" data-zh="冲顶旗舰 (高分优先)" data-en="Flagship (High JIF)">冲顶旗舰 (高分优先)</button>
+            <button class="btn btn-sm" onclick="applyPreset(25,15,15,15,30)" data-zh="长文友好 (高字数上限)" data-en="Long Paper Friendly">长文友好 (高字数上限)</button>
+          </div>
+        </div>
+
+        <div class="card" style="min-width:0">
+          <div class="flex-between" style="margin-bottom:12px">
+            <div>
+              <h3 style="font-size:15px; margin:0" data-zh="实时加权选刊推荐榜" data-en="Live Weighted Journal Ranking">实时加权选刊推荐榜</h3>
+              <span class="muted" style="font-size:12px" id="sandbox-summary"></span>
+            </div>
+            <span class="muted" style="font-size:12px" data-zh="点击任意条目跳转深度档案" data-en="Click any journal to open profile">点击任意条目跳转深度档案</span>
+          </div>
+          <div id="sandbox-bars" style="display:flex; flex-direction:column; gap:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 14 SUB-DOMAINS MACRO VIEW -->
+    <section id="panel-domains" class="hidden">
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:12px">
+          <div>
+            <h2 style="font-size:15px; margin:0 0 3px" data-zh="教育学 14 大主标签子领域全景对比" data-en="Overview of 14 Education Research Subfields">教育学 14 大主标签子领域全景对比</h2>
+            <p class="muted" style="font-size:12px; margin:0" data-zh="按《总表》主标签汇总全部 268 本 SSCI 期刊的分区格局、发文盘子、4 年扩刊率、审稿速度与录用率。点击任意方向可直接钻取查看该方向期刊。" data-en="Aggregated quartile distribution, publication volume, 4-year growth, review speed, and acceptance rates across all 268 SSCI journals. Click any subfield to drill down.">按《总表》主标签汇总全部 268 本 SSCI 期刊的分区格局、发文盘子、4 年扩刊率、审稿速度与录用率。点击任意方向可直接钻取查看该方向期刊。</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-zh="主标签研究方向" data-en="Primary Subfield">主标签研究方向</th>
+                <th class="num" data-zh="期刊数" data-en="Journals">期刊数</th>
+                <th class="num" data-zh="Q1 数量 (占比)" data-en="Q1 Count (%)">Q1 数量 (占比)</th>
+                <th class="num" data-zh="JIF 中位数 / 最高" data-en="Median / Max JIF">JIF 中位数 / 最高</th>
+                <th class="num" data-zh="JCI 中位数" data-en="Median JCI">JCI 中位数</th>
+                <th class="num" data-zh="2025 总发文量" data-en="2025 Volume">2025 总发文量</th>
+                <th class="num" data-zh="2022→2025 盘子增速" data-en="2022→2025 Growth">2022→2025 盘子增速</th>
+                <th class="num" data-zh="初审中位数" data-en="Median 1st Dec">初审中位数</th>
+                <th class="num" data-zh="录用率中位数" data-en="Median Acc Rate">录用率中位数</th>
+                <th style="min-width:140px" data-zh="分区结构条" data-en="Quartile Mix">分区结构条</th>
+                <th data-zh="钻取" data-en="Drill Down">钻取</th>
+              </tr>
+            </thead>
+            <tbody id="domains-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: QUARTERLY UPDATE & VERSION CENTER -->
+    <section id="panel-update" class="hidden">
+      <div class="grid-2" style="margin-bottom:16px">
+        <!-- Left: Drag & Drop Excel Updater -->
+        <div class="card" style="display:flex; flex-direction:column; gap:14px">
+          <div>
+            <h2 style="font-size:15px; margin:0 0 4px" data-zh="方式一：浏览器内拖拽新版 Excel 一键热更新（零代码）" data-en="Method 1: Drag & Drop Excel for Instant Update (No Code)">方式一：浏览器内拖拽新版 Excel 一键热更新（零代码）</h2>
+            <p class="muted" style="font-size:12px; margin:0" id="update-m1-desc">每 3 个月更新完 <code>Education_JCR_*.xlsx</code> 后，直接把 Excel 拖进下方虚线框，网页自动离线解析《总表》、生成字段级变更报告并支持一键永久写回本地数据文件。</p>
+          </div>
+
+          <div id="dropzone" class="dropzone" onclick="document.getElementById('file-input').click()">
+            <div style="font-size:28px; margin-bottom:6px">📊</div>
+            <div style="font-weight:600; font-size:14px" data-zh="点击选择 或 直接拖入新版 .xlsx / .json 文件" data-en="Click to select or drag & drop a new .xlsx / .json file">点击选择 或 直接拖入新版 .xlsx / .json 文件</div>
+            <div class="muted" style="font-size:12px; margin-top:4px" data-zh="100% 本地离线解析（内置 SheetJS），数据绝不上传到任何外部服务器" data-en="100% local offline parsing (built-in SheetJS) — data never leaves your device">100% 本地离线解析（内置 SheetJS），数据绝不上传到任何外部服务器</div>
+            <input id="file-input" type="file" accept=".xlsx,.xls,.json" style="display:none" onchange="handleFileSelect(this.files[0])" />
+          </div>
+
+          <div id="import-preview" class="subcard hidden" style="display:flex; flex-direction:column; gap:10px"></div>
+
+          <div class="flex-wrap">
+            <button class="btn" onclick="saveJournalsDataJs()">
+              <svg class="btn-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span data-zh="永久保存为 journals_data.js（覆盖本地）" data-en="Save journals_data.js Locally">永久保存为 journals_data.js（覆盖本地）</span>
+            </button>
+            <button class="btn" onclick="exportExcel()">
+              <svg class="btn-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span data-zh="导出当前全量 Excel (.xlsx)" data-en="Export Full Excel (.xlsx)">导出当前全量 Excel (.xlsx)</span>
+            </button>
+            <button class="btn" onclick="exportJsonBackup()">
+              <svg class="btn-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-zh="导出 JSON 快照" data-en="Export JSON Snapshot">导出 JSON 快照</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: 3-Month Maintenance Status & Snapshot Rollback -->
+        <div class="card" style="display:flex; flex-direction:column; gap:14px">
+          <div>
+            <h2 style="font-size:15px; margin:0 0 4px" data-zh="方式二：双击脚本秒同步 & 季度版本快照管理" data-en="Method 2: One-Click Sync Script & Snapshot History">方式二：双击脚本秒同步 &amp; 季度版本快照管理</h2>
+            <p class="muted" style="font-size:12px; margin:0" id="update-m2-desc">你也可以直接修改本文件夹中的 Excel 后，双击 <code>一键从Excel更新网页数据.bat</code>，1 秒内自动归档旧快照并重建 <code>journals_data.js</code>。</p>
+          </div>
+
+          <div class="subcard" id="version-status-box"></div>
+
+          <div>
+            <div class="flex-between" style="margin-bottom:8px">
+              <span style="font-size:13px; font-weight:600" data-zh="本地浏览器版本快照（支持一键回滚）" data-en="Local Browser Snapshots (One-Click Rollback)">本地浏览器版本快照（支持一键回滚）</span>
+              <button class="btn btn-sm" onclick="resetToDiskBaseline()" data-zh="恢复至磁盘 journals_data.js 原版" data-en="Restore Disk Baseline">恢复至磁盘 journals_data.js 原版</button>
+            </div>
+            <div id="snapshots-list" style="display:flex; flex-direction:column; gap:6px; max-height:210px; overflow-y:auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MULTI-JOURNAL COMPARE DRAWER -->
+  <div id="compare-drawer" class="compare-drawer hidden">
+    <div class="flex-between" style="margin-bottom:10px">
+      <div class="flex-wrap">
+        <strong style="font-size:14px" data-zh="⚖️ 多刊横向对比清单（最多 5 本）" data-en="⚖️ Side-by-Side Comparison (Up to 5)">⚖️ 多刊横向对比清单（最多 5 本）</strong>
+        <span class="muted" style="font-size:12px" data-zh="并排对比 JIF、JCI、发文趋势、审稿周期、录用率与字数上限" data-en="Compare JIF, JCI, volume trend, review speed, acceptance rate & word limits">并排对比 JIF、JCI、发文趋势、审稿周期、录用率与字数上限</span>
+      </div>
+      <div class="flex-wrap">
+        <button class="btn btn-sm" onclick="clearCompare()" data-zh="清空对比" data-en="Clear All">清空对比</button>
+        <button class="btn btn-sm btn-primary" onclick="toggleCompareDrawer(false)" data-zh="收起抽屉" data-en="Hide Drawer">收起抽屉</button>
+      </div>
+    </div>
+    <div id="compare-content" class="table-wrap"></div>
+  </div>
+
+  <!-- INLINE EDIT / ADD JOURNAL MODAL -->
+  <div id="edit-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditModal()">
+    <div class="modal-box">
+      <div class="flex-between" style="margin-bottom:14px">
+        <h3 id="edit-modal-title" style="margin:0; font-size:16px" data-zh="编辑期刊指标" data-en="Edit Journal Metrics">编辑期刊指标</h3>
+        <button class="btn btn-sm" onclick="closeEditModal()" data-zh="✕ 关闭" data-en="✕ Close">✕ 关闭</button>
+      </div>
+      <form id="edit-form" onsubmit="saveJournalEdit(event)" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:12px">
+        <input type="hidden" id="ed-id" />
+        <label style="grid-column:1/3">
+          <div class="muted" style="margin-bottom:3px" data-zh="期刊全称 (Journal name) *" data-en="Journal Name *">期刊全称 (Journal name) *</div>
+          <input id="ed-name" class="input" style="width:100%" required />
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px" data-zh="常用简称 (Arrb)" data-en="Short Abbreviation (Arrb)">常用简称 (Arrb)</div>
+          <input id="ed-arrb" class="input" style="width:100%" />
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px">JCR Abbreviation</div>
+          <input id="ed-jcrAbbr" class="input" style="width:100%" />
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px">2025 JIF</div>
+          <input id="ed-jif" type="number" step="0.01" class="input mono" style="width:100%" />
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px">JIF Quartile</div>
+          <select id="ed-quartile" class="select" style="width:100%">
+            <option value="Q1">Q1</option><option value="Q2">Q2</option><option value="Q3">Q3</option><option value="Q4">Q4</option>
+          </select>
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px">2025 JCI</div>
+          <input id="ed-jci" type="number" step="0.01" class="input mono" style="width:100%" />
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px" data-zh="录用率 (%)" data-en="Acceptance Rate (%)">录用率 (%)</div>
+          <input id="ed-accRate" type="number" step="0.1" class="input mono" style="width:100%" placeholder="如 11.5" data-zh-ph="如 11.5" data-en-ph="e.g. 11.5" />
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px" data-zh="主标签" data-en="Primary Subfield">主标签</div>
+          <input id="ed-mainTag" class="input" style="width:100%" />
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px" data-zh="副标签" data-en="Secondary Subfield">副标签</div>
+          <input id="ed-subTag" class="input" style="width:100%" />
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px" data-zh="2022 / 2023 / 2024 / 2025 / 2026 发文量（逗号分隔）" data-en="2022 / 2023 / 2024 / 2025 / 2026 Volume (comma-separated)">2022 / 2023 / 2024 / 2025 / 2026 发文量（逗号分隔）</div>
+          <input id="ed-pubs" class="input mono" style="width:100%" placeholder="如 60,61,60,78,72" data-zh-ph="如 60,61,60,78,72" data-en-ph="e.g. 60,61,60,78,72" />
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px" data-zh="初审 / 外审 / 录用天数（逗号分隔，空留白）" data-en="1st Decision / Review / Sub→Acc Days (comma-separated)">初审 / 外审 / 录用天数（逗号分隔，空留白）</div>
+          <input id="ed-times" class="input mono" style="width:100%" placeholder="如 12,54,180" data-zh-ph="如 12,54,180" data-en-ph="e.g. 12,54,180" />
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px" data-zh="投稿系统" data-en="Submission System">投稿系统</div>
+          <input id="ed-subsys" class="input" style="width:100%" />
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px" data-zh="出版社" data-en="Publisher">出版社</div>
+          <input id="ed-pub" class="input" style="width:100%" />
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px">ISSN</div>
+          <input id="ed-issn" class="input mono" style="width:100%" />
+        </label>
+        <label>
+          <div class="muted" style="margin-bottom:3px">eISSN</div>
+          <input id="ed-eissn" class="input mono" style="width:100%" />
+        </label>
+        <label style="grid-column:1/3">
+          <div class="muted" style="margin-bottom:3px" data-zh="字数限制 (words limited)" data-en="Word Limit Policy">字数限制 (words limited)</div>
+          <textarea id="ed-wl" class="input" rows="3" style="width:100%; resize:vertical"></textarea>
+        </label>
+        <div style="grid-column:1/3; display:flex; justify-content:flex-end; gap:8px; margin-top:6px">
+          <button type="button" class="btn" onclick="closeEditModal()" data-zh="取消" data-en="Cancel">取消</button>
+          <button type="submit" class="btn btn-primary" data-zh="保存修改（自动同步本地）" data-en="Save Changes (Auto-Sync)">保存修改（自动同步本地）</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- OFFLINE LOCAL SCRIPTS (Works directly on file:// with zero CORS!) -->
+  <script src="./vendor/xlsx.full.min.js"></script>
+  <script src="./journals_data.js?v=20261214_i18n"></script>
+
+  <script>
+  // ==================== STATE & STORAGE ====================
+  const LS_KEY_DATA = "EDU_SSCI_HUB_DATA_V1";
+  const LS_KEY_SNAPS = "EDU_SSCI_HUB_SNAPS_V1";
+  const LS_KEY_FAVS = "EDU_SSCI_HUB_FAVS_V1";
+  const LS_KEY_NOTES = "EDU_SSCI_HUB_NOTES_V1";
+  const LS_KEY_THEME = "EDU_SSCI_HUB_THEME_V1";
+  const LS_KEY_LANG = "EDU_SSCI_HUB_LANG_V1";
+
+  let DB = null; // { meta, versionHistory, journals }
+  let LANG = localStorage.getItem(LS_KEY_LANG) || "zh";
+  let FAVS = new Set(JSON.parse(localStorage.getItem(LS_KEY_FAVS) || "[]"));
+  let NOTES = JSON.parse(localStorage.getItem(LS_KEY_NOTES) || "{}");
+  let COMPARE_IDS = [];
+  let PENDING_IMPORT = null;
+
+  // ==================== BILINGUAL I18N ENGINE ====================
+  const TAG_EN = {
+    "儿童与早期教育": "Early Childhood Education",
+    "医学教育": "Medical & Health Education",
+    "学科教育": "Subject-Specific Education",
+    "教师教育与教师发展": "Teacher Education & Development",
+    "教育心理": "Educational Psychology",
+    "教育技术": "Educational Technology",
+    "教育政策与社会问题": "Education Policy & Social Issues",
+    "教育管理与领导力": "Educational Leadership & Admin",
+    "特殊教育": "Special Education",
+    "综合教育期刊": "General Education",
+    "综述期刊": "Review Journals",
+    "职业与继续教育": "Vocational & Adult Education",
+    "语言教育与语言习得": "Language Education & Acquisition",
+    "高等教育": "Higher Education",
+    "人类学教育": "Anthropology of Education",
+    "体育教育": "Physical Education",
+    "健康/性教育": "Health & Sex Education",
+    "健康教育": "Health Education",
+    "农业教育": "Agricultural Education",
+    "化学教育": "Chemistry Education",
+    "品格教育": "Character & Moral Education",
+    "国际/比较教育": "International & Comparative Education",
+    "国际教育": "International Education",
+    "城市教育": "Urban Education",
+    "学校安全": "School Safety",
+    "学生发展": "Student Development",
+    "工程/设计教育": "Engineering & Design Education",
+    "工程教育": "Engineering Education",
+    "性别教育": "Gender & Education",
+    "教育公平": "Educational Equity",
+    "教育哲学": "Philosophy of Education",
+    "教育社会学": "Sociology of Education",
+    "教育经济学": "Economics of Education",
+    "教育评估": "Educational Assessment",
+    "数学教育": "Mathematics Education",
+    "数学教育 / 科学教育": "Mathematics & Science Education",
+    "比较教育": "Comparative Education",
+    "法律教育（子类）": "Legal Education",
+    "物理教育": "Physics Education",
+    "环境教育": "Environmental Education",
+    "生物教育": "Biology Education",
+    "社会学教育": "Sociology Teaching",
+    "社会学科教育": "Social Studies Education",
+    "社会工作教育": "Social Work Education",
+    "科学教育": "Science Education",
+    "经济教育": "Economics Education",
+    "老年教育": "Educational Gerontology",
+    "艺术教育": "Arts Education",
+    "课程研究": "Curriculum Studies",
+    "音乐教育": "Music Education",
+    "其他": "Other"
+  };
+  const PUBGROUP_EN = {
+    "大学出版社": "University Presses",
+    "学会/独立出版": "Societies / Independent"
+  };
+  const TREND_EN = {
+    "扩刊": "Expanding",
+    "稳健": "Stable",
+    "缩刊": "Contracting",
+    "已停刊": "Discontinued",
+    "新入选/扩刊": "Newly Indexed"
+  };
+  function t(zh, en) { return LANG === "en" ? en : zh; }
+  function tTag(v) { return !v ? "" : (LANG === "en" ? (TAG_EN[v] || v) : v); }
+  function tPubGroup(v) { return !v ? "-" : (LANG === "en" ? (PUBGROUP_EN[v] || v) : v); }
+  function tTrend(v) { return !v ? "" : (LANG === "en" ? (TREND_EN[v] || v) : v); }
+  function tPubVal(v) {
+    if (v === null || v === undefined || v === "") return "-";
+    if (LANG === "en" && String(v).includes("未入选SSCI")) return "Not in SSCI";
+    return String(v);
+  }
+  function tAcc(v) {
+    if (!v) return "-";
+    const s = String(v);
+    if (LANG === "en" && /[\u4e00-\u9fff]/.test(s)) {
+      return s.replace(/\(根据稿件估计\)|（根据稿件估计）/g, " (est.)").replace(/[\u4e00-\u9fff]+/g, "").trim() || "-";
+    }
+    return s;
+  }
+  function tWlShort(j) {
+    if (LANG !== "en") return j.wlShort || "未说明";
+    if (j.wlShortEn) return j.wlShortEn;
+    if (j.wlUnlimited) return "No strict limit";
+    if (j.wlMaxEst) return `≤ ${Number(j.wlMaxEst).toLocaleString()} words`;
+    return "Not specified";
+  }
+  function tWlFull(j) {
+    if (LANG !== "en") return j.wordsLimited || "未说明";
+    if (j.wordsLimitedEn) return j.wordsLimitedEn;
+    if (j.wordsLimited && !/[\u4e00-\u9fff]/.test(j.wordsLimited)) return j.wordsLimited;
+    return "Not specified";
+  }
+  function tVersion(v) {
+    const s = v || "JCR 2025 (2026版)";
+    if (LANG !== "en") return s;
+    return s
+      .replace("双智能体全量核验版", "Verified Edition")
+      .replace("季度更新版", "Quarterly Update")
+      .replace("2026版", "2026 Ed.")
+      .replace("空数据集", "Empty Dataset");
+  }
+  function tAuditLine(j) {
+    if (LANG !== "en") {
+      return j.auditNote ? `<div>核验备注：${escapeHtml(j.auditNote.slice(0, 140))}${j.auditNote.length>140?'…':''}</div>` : "";
+    }
+    const ch = j.auditChanged && j.auditChanged !== "无" ? j.auditChanged : "";
+    if (!j.auditStatus && !ch) return "";
+    return `<div>Verification: ${ch ? `Updated (${escapeHtml(ch)})` : "Verified · No changes"}</div>`;
+  }
+  function applyStaticI18n() {
+    document.documentElement.lang = LANG === "en" ? "en" : "zh-CN";
+    const total = DB ? DB.journals.length : 268;
+    document.title = t(`教育学 SSCI ${total} 本期刊全景指标与智能选刊系统`, `Education SSCI ${total} Journals: Bibliometrics & Journal Selector`);
+    const titleEl = document.getElementById("main-title");
+    if (titleEl) titleEl.textContent = t(`教育学 ${total} 本 SSCI 期刊：多维指标监测与智能选刊系统`, `Education ${total} SSCI Journals: Multi-Metric Monitor & Journal Selector`);
+    const tabTable = document.getElementById("tab-table");
+    if (tabTable) tabTable.textContent = t(`${total} 刊完整证据总表`, `All ${total} Journals Table`);
+
+    document.querySelectorAll("[data-zh]").forEach(el => {
+      el.textContent = LANG === "en" ? el.dataset.en : el.dataset.zh;
+    });
+    document.querySelectorAll("[data-zh-ph]").forEach(el => {
+      el.placeholder = LANG === "en" ? el.dataset.enPh : el.dataset.zhPh;
+    });
+
+    const m1 = document.getElementById("update-m1-desc");
+    if (m1) m1.innerHTML = LANG === "en"
+      ? `Every 3 months after updating <code>Education_JCR_*.xlsx</code>, drag it below to parse offline, preview field-level diffs, and save directly to your local data file.`
+      : `每 3 个月更新完 <code>Education_JCR_*.xlsx</code> 后，直接把 Excel 拖进下方虚线框，网页自动离线解析《总表》、生成字段级变更报告并支持一键永久写回本地数据文件。`;
+    const m2 = document.getElementById("update-m2-desc");
+    if (m2) m2.innerHTML = LANG === "en"
+      ? `You can also edit the Excel file in this folder and double-click <code>sync_excel_to_web.py</code> (or the one-click <code>.bat</code> launcher) to archive snapshots and rebuild <code>journals_data.js</code> in 1 second.`
+      : `你也可以直接修改本文件夹中的 Excel 后，双击 <code>一键从Excel更新网页数据.bat</code>，1 秒内自动归档旧快照并重建 <code>journals_data.js</code>。`;
+
+    const langText = document.getElementById("btn-lang-text");
+    if (langText) langText.textContent = LANG === "en" ? "中文翻译" : "English";
+    updateThemeBtnLabel();
+  }
+  function toggleLang() {
+    LANG = LANG === "zh" ? "en" : "zh";
+    localStorage.setItem(LS_KEY_LANG, LANG);
+    applyStaticI18n();
+    refreshAllUI();
+    if (!document.getElementById("compare-drawer").classList.contains("hidden")) renderCompareDrawer();
+    showToast(LANG === "en" ? "Switched to English interface" : "已切换为中文界面（期刊名保持英文）");
+  }
+
+  let activeTab = "quadrant";
+  let scatterView = "speed";
+  let chartQuartile = "ALL";
+  let selectedId = 1;
+  let tableSort = { key: "jif", dir: "desc" };
+
+  const Q_COLORS = { Q1: "var(--success)", Q2: "var(--chart-1)", Q3: "var(--warning)", Q4: "var(--error)" };
+  const Q_PILL = { Q1: "pill-green", Q2: "pill-blue", Q3: "pill-amber", Q4: "pill-red" };
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3400);
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  function median(arr) {
+    const nums = arr.filter(x => typeof x === "number" && !isNaN(x)).sort((a,b) => a - b);
+    if (!nums.length) return null;
+    const m = Math.floor(nums.length / 2);
+    return nums.length % 2 ? nums[m] : (nums[m-1] + nums[m]) / 2;
+  }
+
+  function initData() {
+    const disk = window.EDUCATION_JCR_DATA;
+    const savedRaw = localStorage.getItem(LS_KEY_DATA);
+    if (savedRaw) {
+      try {
+        const saved = JSON.parse(savedRaw);
+        // Use disk version if disk updatedTimestamp is strictly newer than localStorage
+        const diskTs = (disk && disk.meta && disk.meta.updatedTimestamp) || "";
+        const savedTs = (saved && saved.meta && saved.meta.updatedTimestamp) || "";
+        if (disk && diskTs > savedTs) {
+          DB = JSON.parse(JSON.stringify(disk));
+          localStorage.setItem(LS_KEY_DATA, JSON.stringify(DB));
+        } else {
+          DB = saved;
+          // Backfill English word-limit fields from disk if missing in cached localStorage
+          if (disk && Array.isArray(disk.journals) && Array.isArray(DB.journals)) {
+            const dMap = new Map(disk.journals.map(j => [j.name, j]));
+            let patched = false;
+            DB.journals.forEach(j => {
+              const dj = dMap.get(j.name);
+              if (dj) {
+                if (!j.wordsLimitedEn && dj.wordsLimitedEn) { j.wordsLimitedEn = dj.wordsLimitedEn; patched = true; }
+                if (!j.wlShortEn && dj.wlShortEn) { j.wlShortEn = dj.wlShortEn; patched = true; }
+              }
+            });
+            if (patched) {
+              try { localStorage.setItem(LS_KEY_DATA, JSON.stringify(DB)); } catch (_) {}
+            }
+          }
+        }
+      } catch (e) {
+        DB = JSON.parse(JSON.stringify(disk));
+      }
+    } else if (disk) {
+      DB = JSON.parse(JSON.stringify(disk));
+    } else {
+      DB = { meta: { version: "空数据集", updatedAt: new Date().toISOString().slice(0,10), totalJournals: 0, auditSummary: {} }, versionHistory: [], journals: [] };
+    }
+    if (DB.journals.length) selectedId = DB.journals[0].id;
+  }
+
+  function persistLocal(saveSnapshotLabel) {
+    if (saveSnapshotLabel) {
+      const snaps = JSON.parse(localStorage.getItem(LS_KEY_SNAPS) || "[]");
+      snaps.unshift({
+        label: saveSnapshotLabel,
+        savedAt: new Date().toISOString().slice(0, 16).replace("T", " "),
+        count: DB.journals.length,
+        data: JSON.parse(JSON.stringify(DB))
+      });
+      localStorage.setItem(LS_KEY_SNAPS, JSON.stringify(snaps.slice(0, 8)));
+    }
+    try {
+      localStorage.setItem(LS_KEY_DATA, JSON.stringify(DB));
+    } catch (e) {
+      showToast("浏览器本地缓存已满，请点击「永久保存为 journals_data.js」保存到本地硬盘。");
+    }
+  }
+
+  // ==================== THEME & ICONS ====================
+  const ICONS = {
+    sun: `<svg class="btn-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"/><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"/></svg>`,
+    moon: `<svg class="btn-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+    compare: `<svg class="btn-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"/><path d="M5 7h14"/><path d="M3 14l2-7 2 7a2 2 0 0 1-4 0Z"/><path d="M17 14l2-7 2 7a2 2 0 0 1-4 0Z"/></svg>`,
+    edit: `<svg class="btn-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+    search: `<svg class="btn-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`
+  };
+  function updateThemeBtnLabel() {
+    const cur = document.documentElement.getAttribute("data-theme") || "dark";
+    const btn = document.getElementById("btn-theme");
+    if (btn) btn.innerHTML = cur === "dark"
+      ? `${ICONS.sun}<span>${t("浅色", "Light")}</span>`
+      : `${ICONS.moon}<span>${t("深色", "Dark")}</span>`;
+  }
+  function initTheme() {
+    const th = localStorage.getItem(LS_KEY_THEME) || "dark";
+    document.documentElement.setAttribute("data-theme", th);
+    updateThemeBtnLabel();
+  }
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute("data-theme") || "dark";
+    const nxt = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", nxt);
+    localStorage.setItem(LS_KEY_THEME, nxt);
+    updateThemeBtnLabel();
+    renderScatter();
+  }
+
+  function fmtJif(j) {
+    if (j.jifDisplay === "<0.1") return "<0.1";
+    if (typeof j.jif === "number" && !isNaN(j.jif)) return j.jif.toFixed(1);
+    return j.jifDisplay || "-";
+  }
+
+  // ==================== HEADER & KPI ====================
+  function renderHeaderAndKPI() {
+    const J = DB.journals;
+    const meta = DB.meta || {};
+    document.getElementById("meta-version-pill").textContent = tVersion(meta.version || "JCR 2025 (2026版)");
+
+    const fp = document.getElementById("meta-freshness-pill");
+    fp.className = "pill pill-green";
+    fp.textContent = t(`数据核验时间：${meta.updatedAt || "2026-12-14"}`, `Data Verified: ${meta.updatedAt || "2026-12-14"}`);
+
+    const qCnt = { Q1:0, Q2:0, Q3:0, Q4:0 };
+    let sum25 = 0, sum26 = 0, has26Cnt = 0, validGrowthBase = 0, validGrowth25 = 0;
+    const fds = [], rts = [], s2as = [], accs = [];
+    J.forEach(j => {
+      if (qCnt[j.quartile] !== undefined) qCnt[j.quartile]++;
+      if (typeof j.pub25 === "number") sum25 += j.pub25;
+      if (typeof j.pub26 === "number") { sum26 += j.pub26; has26Cnt++; }
+      if (typeof j.pub22 === "number" && j.pub22 > 0 && typeof j.pub25 === "number") {
+        validGrowthBase += j.pub22; validGrowth25 += j.pub25;
+      }
+      if (typeof j.firstDecision === "number") fds.push(j.firstDecision);
+      if (typeof j.reviewTime === "number") rts.push(j.reviewTime);
+      if (typeof j.subToAcc === "number") s2as.push(j.subToAcc);
+      if (typeof j.accRate === "number") accs.push(j.accRate);
+    });
+    const volDelta = validGrowthBase > 0 ? ((validGrowth25 - validGrowthBase) / validGrowthBase * 100).toFixed(1) : "0.0";
+    const medFd = median(fds), medRt = median(rts), medS2a = median(s2as), medAcc = median(accs);
+
+    const kpi5 = has26Cnt > 0
+      ? `<div class="subcard">
+          <div class="kpi-label">${t("2026 至今总发文 (OpenAlex)", "2026 YTD Articles (OpenAlex)")}</div>
+          <div class="kpi-val" style="color:var(--warning)">${sum26.toLocaleString()}${t(" 篇", "")}</div>
+          <div class="kpi-sub">${t(`覆盖 ${has26Cnt} 刊 · 截至 ${meta.updatedAt || "2026-12-14"}`, `${has26Cnt} journals · as of ${meta.updatedAt || "2026-12-14"}`)}</div>
+        </div>`
+      : `<div class="subcard">
+          <div class="kpi-label">${t("季度例行更新周期", "Quarterly Update Cycle")}</div>
+          <div class="kpi-val" style="color:var(--warning)">${t("90 天周期", "90-Day Cycle")}</div>
+          <div class="kpi-sub">${t(`下次建议更新 ${meta.nextUpdateDue || "2027-03-14"}`, `Next due ${meta.nextUpdateDue || "2027-03-14"}`)}</div>
+        </div>`;
+
+    document.getElementById("kpi-strip").innerHTML = `
+      <div class="subcard">
+        <div class="kpi-label">${t("收录 SSCI 期刊总数", "Indexed SSCI Journals")}</div>
+        <div class="kpi-val">${J.length}${t(" 本", "")}</div>
+        <div class="kpi-sub">Q1 ${qCnt.Q1} · Q2 ${qCnt.Q2} · Q3 ${qCnt.Q3} · Q4 ${qCnt.Q4}</div>
+      </div>
+      <div class="subcard">
+        <div class="kpi-label">${t("2025 年总发文盘子", "2025 Total Articles")}</div>
+        <div class="kpi-val">${sum25.toLocaleString()}${t(" 篇", "")}</div>
+        <div class="kpi-sub" style="color:${Number(volDelta)>=0?'var(--success)':'var(--error)'}">${t(`较 2022 年 ${Number(volDelta)>=0?'+':''}${volDelta}%（同口径）`, `${Number(volDelta)>=0?'+':''}${volDelta}% vs 2022 (matched)`)}</div>
+      </div>
+      <div class="subcard">
+        <div class="kpi-label">${t("审稿速度中位数", "Median Editorial Speed")}</div>
+        <div class="kpi-val" style="color:var(--chart-1)">${t(`初审 ${medFd != null ? Math.round(medFd) : '-'} 天`, `1st Dec ${medFd != null ? Math.round(medFd) + 'd' : '-'}`)}</div>
+        <div class="kpi-sub">${t(`外审 ${medRt != null ? Math.round(medRt) : '-'} 天 · 录用 ${medS2a != null ? Math.round(medS2a) : '-'} 天`, `Review ${medRt != null ? Math.round(medRt) + 'd' : '-'} · Sub→Acc ${medS2a != null ? Math.round(medS2a) + 'd' : '-'}`)}</div>
+      </div>
+      <div class="subcard">
+        <div class="kpi-label">${t("官方录用率中位数", "Median Acceptance Rate")}</div>
+        <div class="kpi-val" style="color:var(--success)">${medAcc != null ? medAcc.toFixed(1) + '%' : '-'}</div>
+        <div class="kpi-sub">${t(`已核验官方披露 ${accs.length} / ${J.length} 刊`, `Verified official: ${accs.length} / ${J.length}`)}</div>
+      </div>
+      ${kpi5}
+    `;
+    document.getElementById("fav-count").textContent = FAVS.size;
+  }
+
+  // ==================== POPULATE DROPDOWNS ====================
+  function populateSelects() {
+    const J = DB.journals;
+    const prevChartDom = document.getElementById("chart-domain-filter").value || "ALL";
+    const prevTabDom = document.getElementById("f-domain").value || "ALL";
+    const prevSbDom = document.getElementById("sb-domain").value || "ALL";
+    const prevPub = document.getElementById("f-pubgroup").value || "ALL";
+
+    const domains = {};
+    const pubGroups = {};
+    J.forEach(j => {
+      domains[j.mainTag] = (domains[j.mainTag] || 0) + 1;
+      pubGroups[j.publisherGroup] = (pubGroups[j.publisherGroup] || 0) + 1;
+    });
+    const domEntries = Object.entries(domains).sort((a,b) => b[1] - a[1]);
+    const pubEntries = Object.entries(pubGroups).sort((a,b) => b[1] - a[1]);
+
+    const domOpts = `<option value="ALL">${t(`全部 ${domEntries.length} 大研究方向 (${J.length})`, `All ${domEntries.length} Subfields (${J.length})`)}</option>` +
+      domEntries.map(([k,v]) => `<option value="${escapeHtml(k)}">${escapeHtml(tTag(k))} (${v})</option>`).join("");
+    document.getElementById("chart-domain-filter").innerHTML = domOpts;
+    document.getElementById("f-domain").innerHTML = domOpts;
+    document.getElementById("sb-domain").innerHTML = domOpts;
+    document.getElementById("chart-domain-filter").value = prevChartDom;
+    document.getElementById("f-domain").value = prevTabDom;
+    document.getElementById("sb-domain").value = prevSbDom;
+
+    document.getElementById("f-pubgroup").innerHTML =
+      `<option value="ALL">${t(`全部出版社 (${J.length})`, `All Publishers (${J.length})`)}</option>` +
+      pubEntries.map(([k,v]) => `<option value="${escapeHtml(k)}">${escapeHtml(tPubGroup(k))} (${v})</option>`).join("");
+    document.getElementById("f-pubgroup").value = prevPub;
+
+    document.getElementById("detail-select").innerHTML = J.map(j =>
+      `<option value="${j.id}">#${j.id} ${escapeHtml(j.short)} · ${escapeHtml(j.name.slice(0,36))}</option>`
+    ).join("");
+    if (selectedId) document.getElementById("detail-select").value = String(selectedId);
+  }
+
+  // ==================== TABS ====================
+  function switchTab(tab) {
+    activeTab = tab;
+    ["quadrant", "table", "sandbox", "domains", "update"].forEach(t => {
+      document.getElementById("panel-" + t).classList.toggle("hidden", t !== tab);
+      document.getElementById("tab-" + t).classList.toggle("active", t === tab);
+    });
+    if (tab === "quadrant") { renderScatter(); renderDetailCard(); }
+    if (tab === "table") renderTable();
+    if (tab === "sandbox") updateSandbox();
+    if (tab === "domains") renderDomains();
+    if (tab === "update") { renderVersionCenter(); }
+  }
+
+  // ==================== TAB 1: SCATTER & QUADRANT ====================
+  function setScatterView(v) {
+    scatterView = v;
+    ["speed", "acc", "growth", "jci"].forEach(k => {
+      document.getElementById("view-" + k).classList.toggle("btn-active", k === v);
+    });
+    renderScatter();
+  }
+
+  function setChartQuartile(q) {
+    chartQuartile = q;
+    document.querySelectorAll("[data-cq]").forEach(b => b.classList.toggle("btn-active", b.dataset.cq === q));
+    renderScatter();
+  }
+
+  function getViewMeta(view) {
+    const zh = {
+      speed: {
+        desc: "横轴为官方初审天数（越靠左审稿越快），纵轴为 2025 JIF（越高影响力越强）。左上角为「高分+闪电初审」黄金冲刺区。",
+        xLabel: "初审天数 First Decision (天，越左越快) →",
+        yLabel: "2025 影响因子 JIF",
+        quads: [
+          { pos: "tl", title: "左上 · 高分闪电初审", color: "var(--success)", desc: "高影响因子 + 极速初审，不耽误修改与转投节奏，是冲顶首选黄金区。" },
+          { pos: "tr", title: "右上 · 旗舰慢工细磨", color: "var(--warning)", desc: "学科顶刊但初审排队较长，适合毕业时间充裕的长期重点打磨稿件。" },
+          { pos: "bl", title: "左下 · 稳健快审救急池", color: "var(--chart-1)", desc: "初审响应极快、门槛相对温和，非常适合赶毕业或项目结项节点。" },
+          { pos: "br", title: "右下 · 慢审低性价比区", color: "var(--error)", desc: "初审耗时偏长且影响因子较低，投稿前务必核查外审周期与自身时间线。" }
+        ]
+      },
+      acc: {
+        desc: "横轴为官方披露录用率（越靠右录用率越高），纵轴为 2025 JIF。右上角为「高影响+相对高录用」高性价比蓝海。",
+        xLabel: "官方录用率 Acceptance Rate (%) →",
+        yLabel: "2025 影响因子 JIF",
+        quads: [
+          { pos: "tl", title: "左上 · 极难顶刊修罗场", color: "var(--error)", desc: "高影响因子但录用率低于中位数（多在 3%–8%），竞争极其惨烈。" },
+          { pos: "tr", title: "右上 · 高分高录性价比区", color: "var(--success)", desc: "兼具较强影响力与相对友好录用率，极具实战投稿价值。" },
+          { pos: "bl", title: "左下 · 低分低录陷阱区", color: "var(--warning)", desc: "录用率偏严但 JIF 回报不高，选刊时需重点评估是否值得投入。" },
+          { pos: "br", title: "右下 · 温和保底友好区", color: "var(--chart-1)", desc: "官方录用率较高（多在 15%–50%），适合作为稳健保底梯队。" }
+        ]
+      },
+      growth: {
+        desc: "横轴为 2025 年发文规模（越靠右坑位越多），纵轴为 2022→2025 四年发文增长率。右上角为「大容量+高速扩刊」红利刊。",
+        xLabel: "2025 年发文量 (篇) →",
+        yLabel: "2022→2025 发文增速 (%)",
+        quads: [
+          { pos: "tl", title: "左上 · 小而美新锐扩刊", color: "var(--chart-1)", desc: "基数不大但近年持续扩刊，新栏目/专刊机会多，值得提前卡位。" },
+          { pos: "tr", title: "右上 · 大容量扩刊红利区", color: "var(--success)", desc: "年发文量高且仍在显著扩刊，整体接收盘子宽裕，容错率最高。" },
+          { pos: "bl", title: "左下 · 小众缩刊收紧区", color: "var(--error)", desc: "年发文量少且近年呈收缩态势，投稿竞争密度正在上升。" },
+          { pos: "br", title: "右下 · 成熟大刊稳态区", color: "var(--warning)", desc: "盘子依然很大但近年略有控量或回调，需注意近期选题契合度。" }
+        ]
+      },
+      jci: {
+        desc: "横轴为 2025 JCI（学科归一化引文影响力，1.0 为学科均值），纵轴为 2025 JIF。右下区可发现跨子领域的隐形高 JCI 顶刊。",
+        xLabel: "2025 JCI (学科归一化影响力) →",
+        yLabel: "2025 影响因子 JIF",
+        quads: [
+          { pos: "tl", title: "左上 · 高 JIF 热门赛道", color: "var(--warning)", desc: "绝对引用量高（如教育技术/医学教育），JIF 显著高于同 JCI 均值。" },
+          { pos: "tr", title: "右上 · 双高学术旗舰", color: "var(--success)", desc: "JIF 与学科归一化 JCI 双项顶尖，属于教育学绝对核心殿堂刊。" },
+          { pos: "bl", title: "左下 · 基础成长梯队", color: "var(--chart-1)", desc: "两项指标处于学科后半段，适合细分区域研究或首篇 SSCI 练手。" },
+          { pos: "br", title: "右下 · 隐形高 JCI 学科顶刊", color: "var(--chart-2)", desc: "在音乐/艺术/语言/法律等低引文密度子领域地位极高（JCI>1.2），切勿单看 JIF 低估！" }
+        ]
+      }
+    };
+    const en = {
+      speed: {
+        desc: "X-axis: Official First Decision (days, left = faster). Y-axis: 2025 JIF. Top-left is the Golden Fast-Track zone (High JIF + Rapid Decision).",
+        xLabel: "First Decision (days, left = faster) →",
+        yLabel: "2025 Journal Impact Factor (JIF)",
+        quads: [
+          { pos: "tl", title: "Top-Left · High JIF & Fast Decision", color: "var(--success)", desc: "Strong impact factor paired with rapid initial screening — minimal revision/resubmission delay." },
+          { pos: "tr", title: "Top-Right · Flagship & Longer Wait", color: "var(--warning)", desc: "Top-tier venues with slower editorial queues — best for flagship papers with flexible timelines." },
+          { pos: "bl", title: "Bottom-Left · Fast & Accessible", color: "var(--chart-1)", desc: "Quick turnaround and moderate selectivity — well suited for tight graduation or grant deadlines." },
+          { pos: "br", title: "Bottom-Right · Slow & Lower Return", color: "var(--error)", desc: "Longer initial wait with lower JIF — check full review cycle carefully against your schedule." }
+        ]
+      },
+      acc: {
+        desc: "X-axis: Official Acceptance Rate (%, right = higher). Y-axis: 2025 JIF. Top-right highlights High-Value journals (Strong JIF + Friendly Acceptance).",
+        xLabel: "Official Acceptance Rate (%) →",
+        yLabel: "2025 Journal Impact Factor (JIF)",
+        quads: [
+          { pos: "tl", title: "Top-Left · Ultra-Selective Elite", color: "var(--error)", desc: "High impact factor but below-median acceptance rates (typically 3%–8%) with intense competition." },
+          { pos: "tr", title: "Top-Right · High-Value Sweet Spot", color: "var(--success)", desc: "Combines strong impact factor with relatively accessible acceptance rates — high practical ROI." },
+          { pos: "bl", title: "Bottom-Left · Strict & Low JIF", color: "var(--warning)", desc: "Selective acceptance rates without matching JIF return — weigh fit carefully before submitting." },
+          { pos: "br", title: "Bottom-Right · Friendly Safety Tier", color: "var(--chart-1)", desc: "Higher official acceptance rates (often 15%–50%) — reliable backup and steady target options." }
+        ]
+      },
+      growth: {
+        desc: "X-axis: 2025 Publication Volume (articles, right = larger). Y-axis: 2022→2025 Volume Growth (%). Top-right shows High-Capacity Expanding venues.",
+        xLabel: "2025 Annual Articles →",
+        yLabel: "2022→2025 Volume Growth (%)",
+        quads: [
+          { pos: "tl", title: "Top-Left · Boutique & Expanding", color: "var(--chart-1)", desc: "Smaller base but steady recent expansion — watch for new sections and special issue calls." },
+          { pos: "tr", title: "Top-Right · High-Capacity Growth", color: "var(--success)", desc: "Large annual output and still expanding rapidly — ample publication slots and broad topic scope." },
+          { pos: "bl", title: "Bottom-Left · Niche & Contracting", color: "var(--error)", desc: "Small annual volume with downward publishing trend — slot competition is tightening." },
+          { pos: "br", title: "Bottom-Right · Mature High-Volume", color: "var(--warning)", desc: "Substantial annual capacity with slight recent stabilization — verify current editorial focus." }
+        ]
+      },
+      jci: {
+        desc: "X-axis: 2025 JCI (field-normalized citation impact; 1.0 = global average). Y-axis: 2025 JIF. Bottom-right reveals hidden high-JCI niche leaders.",
+        xLabel: "2025 Journal Citation Indicator (JCI) →",
+        yLabel: "2025 Journal Impact Factor (JIF)",
+        quads: [
+          { pos: "tl", title: "Top-Left · High-Citation Hot Fields", color: "var(--warning)", desc: "High absolute citation density (e.g., EdTech, MedEd) lifting JIF above JCI peers." },
+          { pos: "tr", title: "Top-Right · Dual-Peak Flagships", color: "var(--success)", desc: "Top-ranked on both raw JIF and field-normalized JCI — core flagship journals in Education." },
+          { pos: "bl", title: "Bottom-Left · Foundational Tier", color: "var(--chart-1)", desc: "Lower half on both metrics — suitable for regional studies or early-career SSCI submissions." },
+          { pos: "br", title: "Bottom-Right · Hidden High-JCI Leaders", color: "var(--chart-2)", desc: "Leading venues in lower-citation subfields (music, arts, language, law; JCI > 1.2) — don't judge by JIF alone!" }
+        ]
+      }
+    };
+    return (LANG === "en" ? en : zh)[view];
+  }
+
+  function renderScatter() {
+    const svg = document.getElementById("scatter-svg");
+    const domVal = document.getElementById("chart-domain-filter").value || "ALL";
+    const useLog = document.getElementById("chart-log-toggle").checked;
+    const vm = getViewMeta(scatterView);
+    document.getElementById("scatter-desc").textContent = vm.desc;
+
+    // Filter dataset for current view
+    const basePool = DB.journals.filter(j => {
+      if (chartQuartile === "Q3Q4") {
+        if (j.quartile !== "Q3" && j.quartile !== "Q4") return false;
+      } else if (chartQuartile !== "ALL" && j.quartile !== chartQuartile) {
+        return false;
+      }
+      if (domVal !== "ALL" && j.mainTag !== domVal && j.subTag !== domVal) return false;
+      return true;
+    });
+
+    let pts = basePool.filter(j => {
+      if (scatterView === "speed") return typeof j.firstDecision === "number" && j.firstDecision >= 0 && typeof j.jif === "number";
+      if (scatterView === "acc") return typeof j.accRate === "number" && typeof j.jif === "number";
+      if (scatterView === "growth") return typeof j.growthPct === "number" && j.pub25Num > 0;
+      if (scatterView === "jci") return typeof j.jci === "number" && typeof j.jif === "number";
+      return false;
+    }).map(j => {
+      let x, y;
+      if (scatterView === "speed") { x = j.firstDecision; y = j.jif; }
+      else if (scatterView === "acc") { x = j.accRate; y = j.jif; }
+      else if (scatterView === "growth") { x = j.pub25Num; y = Math.max(-90, Math.min(350, j.growthPct)); }
+      else { x = j.jci; y = j.jif; }
+      return { j, x, y, r: Math.max(4.5, Math.min(20, 3.8 + Math.sqrt(j.pub25Num || 20) * 0.72)) };
+    });
+
+    const missingCount = basePool.length - pts.length;
+    document.getElementById("chart-shown-count").textContent = missingCount > 0
+      ? t(`当前绘制 ${pts.length} / ${basePool.length} 本（${missingCount} 本官网未公开横轴指标）`, `Plotted ${pts.length} / ${basePool.length} (${missingCount} missing X-axis metric)`)
+      : t(`当前绘制 ${pts.length} 本有效期刊`, `Plotted ${pts.length} journals`);
+
+    const W = 760, H = 470, pad = { l: 58, r: 26, t: 28, b: 48 };
+    const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+    if (!pts.length) {
+      svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--muted)">${t("当前筛选条件下暂无完整坐标数据，请放宽分区或研究方向筛选。", "No journals with complete coordinates match current filters. Try widening quartile or subfield.")}</text>`;
+      return;
+    }
+
+    const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+    const medX = median(xs), medY = median(ys);
+
+    const tx = (v) => {
+      if (useLog && (scatterView === "speed" || scatterView === "growth" || scatterView === "jci")) {
+        const minL = Math.log10(Math.max(0.1, Math.min(...xs)) + 1);
+        const maxL = Math.log10(Math.max(...xs) + 1.2);
+        const span = Math.max(0.1, maxL - minL);
+        return pad.l + pw * 0.04 + ((Math.log10(Math.max(0.1, v) + 1) - minL) / span) * (pw * 0.92);
+      }
+      const mn = Math.min(...xs), mx = Math.max(...xs);
+      const span = Math.max(1, mx - mn);
+      return pad.l + pw * 0.04 + ((v - mn) / span) * (pw * 0.92);
+    };
+    const ty = (v) => {
+      if (useLog && scatterView !== "growth") {
+        const minL = Math.log10(Math.max(0.05, Math.min(...ys)) + 0.4);
+        const maxL = Math.log10(Math.max(...ys) + 0.6);
+        const span = Math.max(0.1, maxL - minL);
+        return pad.t + ph * 0.94 - ((Math.log10(Math.max(0.05, v) + 0.4) - minL) / span) * (ph * 0.84);
+      }
+      const mn = Math.min(...ys), mx = Math.max(...ys);
+      const span = Math.max(1, mx - mn);
+      return pad.t + ph * 0.94 - ((v - mn) / span) * (ph * 0.84);
+    };
+
+    // Gridlines
+    const xTicks = scatterView === "speed" ? [1, 5, 10, 20, 40, 80, 150]
+      : scatterView === "acc" ? [5, 10, 15, 20, 30, 40, 50]
+      : scatterView === "growth" ? [15, 30, 60, 120, 250, 600, 1500]
+      : [0.2, 0.5, 1, 2, 4, 8];
+    const yTicks = scatterView === "growth" ? [-50, 0, 50, 100, 200, 300] : [0.5, 1, 2, 4, 8, 15, 35];
+
+    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    let out = "";
+
+    // Horizontal grid & Y labels
+    yTicks.filter(v => v >= minY * 0.7 && v <= maxY * 1.15).forEach(v => {
+      const y = ty(v);
+      if (y < pad.t - 4 || y > pad.t + ph + 4) return;
+      out += `<line x1="${pad.l}" y1="${y}" x2="${pad.l+pw}" y2="${y}" stroke="var(--card-border)" stroke-width="1"/>`;
+      const lbl = scatterView === "growth" ? `${v>0?'+':''}${v}%` : v;
+      out += `<text x="${pad.l-8}" y="${y+4}" text-anchor="end" fill="var(--muted)">${lbl}</text>`;
+    });
+
+    // Vertical grid & X labels
+    xTicks.filter(v => v >= minX * 0.7 && v <= maxX * 1.15).forEach(v => {
+      const x = tx(v);
+      if (x < pad.l - 4 || x > pad.l + pw + 4) return;
+      out += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${pad.t+ph}" stroke="var(--card-border)" stroke-width="1"/>`;
+      const lbl = scatterView === "acc" ? `${v}%` : (scatterView === "speed" ? `${v}${t("天", "d")}` : v);
+      out += `<text x="${x}" y="${pad.t+ph+18}" text-anchor="middle" fill="var(--muted)">${lbl}</text>`;
+    });
+
+    // Median quadrant lines
+    const mxPx = tx(medX), myPx = ty(medY);
+    out += `<line x1="${mxPx}" y1="${pad.t}" x2="${mxPx}" y2="${pad.t+ph}" stroke="var(--border)" stroke-dasharray="5 4" stroke-width="1.3"/>`;
+    out += `<line x1="${pad.l}" y1="${myPx}" x2="${pad.l+pw}" y2="${myPx}" stroke="var(--border)" stroke-dasharray="5 4" stroke-width="1.3"/>`;
+
+    // Corner quadrant labels (like the screenshot!)
+    const qMap = {}; vm.quads.forEach(q => qMap[q.pos] = q);
+    out += `<text x="${pad.l+8}" y="${pad.t+16}" fill="${qMap.tl.color}" font-weight="600">${qMap.tl.title}</text>`;
+    out += `<text x="${pad.l+pw-8}" y="${pad.t+16}" text-anchor="end" fill="${qMap.tr.color}" font-weight="600">${qMap.tr.title}</text>`;
+    out += `<text x="${pad.l+8}" y="${pad.t+ph-8}" fill="${qMap.bl.color}" font-weight="600">${qMap.bl.title}</text>`;
+    out += `<text x="${pad.l+pw-8}" y="${pad.t+ph-8}" text-anchor="end" fill="${qMap.br.color}" font-weight="600">${qMap.br.title}</text>`;
+
+    // Axis titles
+    out += `<text x="${pad.l+pw/2}" y="${H-8}" text-anchor="middle" fill="var(--muted)">${vm.xLabel}</text>`;
+    out += `<text x="15" y="${pad.t+ph/2}" text-anchor="middle" fill="var(--muted)" transform="rotate(-90 15 ${pad.t+ph/2})">${vm.yLabel}</text>`;
+
+    // Draw bubbles sorted largest first so smaller bubbles remain clickable
+    const drawOrder = [...pts].sort((a,b) => b.r - a.r);
+    drawOrder.forEach(p => {
+      const cx = tx(p.x), cy = ty(p.y);
+      const isSel = p.j.id === selectedId;
+      const col = (p.j.quartile === "Q3" || p.j.quartile === "Q4") ? "var(--warning)" : (Q_COLORS[p.j.quartile] || "var(--primary)");
+      out += `<circle class="bubble" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${p.r.toFixed(1)}"
+        fill="${col}" fill-opacity="${isSel ? 0.95 : 0.68}"
+        stroke="${isSel ? '#ffffff' : col}" stroke-width="${isSel ? 2.6 : 1}"
+        onclick="selectJournal(${p.j.id})"
+        onmouseenter="showTooltip(event, ${p.j.id})"
+        onmousemove="moveTooltip(event)"
+        onmouseleave="hideTooltip()"/>`;
+    });
+
+    // Smart collision-free labels (prioritize selected, top JIF, or large volume; show all if <= 30 points)
+    const labelPriority = [...pts].sort((a,b) => {
+      if (a.j.id === selectedId) return -1;
+      if (b.j.id === selectedId) return 1;
+      return (b.j.jif || 0) * 2 + Math.sqrt(b.j.pub25Num || 0) - ((a.j.jif || 0) * 2 + Math.sqrt(a.j.pub25Num || 0));
+    });
+    const placed = [];
+    const maxLabels = pts.length <= 35 ? pts.length : 28;
+    for (const p of labelPriority) {
+      if (placed.length >= maxLabels && p.j.id !== selectedId) break;
+      const cx = tx(p.x), cy = ty(p.y);
+      const lx = cx + p.r + 4, ly = cy + 4;
+      const box = { x1: lx - 2, y1: ly - 12, x2: lx + p.j.short.length * 7.2 + 6, y2: ly + 3 };
+      if (box.x2 > pad.l + pw) {
+        box.x1 = cx - p.r - p.j.short.length * 7.2 - 6;
+        box.x2 = cx - p.r - 2;
+      }
+      const overlaps = placed.some(b => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2));
+      if (!overlaps || p.j.id === selectedId) {
+        placed.push(box);
+        const anchor = box.x1 < cx ? "end" : "start";
+        const txPos = anchor === "end" ? cx - p.r - 4 : cx + p.r + 4;
+        out += `<text x="${txPos.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="var(--fg)"
+          font-weight="${p.j.id===selectedId?'700':'500'}" style="pointer-events:none">${escapeHtml(p.j.short)}</text>`;
+      }
+    }
+
+    svg.innerHTML = out;
+
+    // Render bottom 4 quadrant strategy cards
+    document.getElementById("quadrant-cards").innerHTML = vm.quads.map(q => `
+      <div class="card" style="padding:13px 15px">
+        <div style="font-size:12px; font-weight:700; color:${q.color}; margin-bottom:4px">${q.title}</div>
+        <div class="muted" style="font-size:12px">${q.desc}</div>
+      </div>
+    `).join("");
+  }
+
+  function showTooltip(ev, id) {
+    const j = DB.journals.find(x => x.id === id);
+    if (!j) return;
+    const tip = document.getElementById("chart-tooltip");
+    tip.innerHTML = `
+      <div style="font-weight:700; margin-bottom:4px">${escapeHtml(j.name)} <span class="pill ${Q_PILL[j.quartile]||''}" style="margin-left:4px">${j.quartile}</span></div>
+      <div class="muted" style="margin-bottom:6px">${escapeHtml(tTag(j.mainTag))}${j.subTag ? ' · ' + escapeHtml(tTag(j.subTag)) : ''} | ${escapeHtml(tPubGroup(j.publisherGroup))}</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px 12px" class="mono">
+        <span>JIF: <b>${fmtJif(j)}</b></span>
+        <span>JCI: <b>${j.jci != null ? j.jci.toFixed(2) : '-'}</b></span>
+        <span>${t("初审", "1st Dec")}: <b>${j.firstDecision != null ? j.firstDecision + t("天", "d") : '-'}</b></span>
+        <span>${t("外审", "Review")}: <b>${j.reviewTime != null ? j.reviewTime + t("天", "d") : '-'}</b></span>
+        <span>${t("录用率", "Acc Rate")}: <b>${escapeHtml(tAcc(j.accDisplay))}</b></span>
+        <span>${t("25/26发文", "25/26 Vol")}: <b>${j.pub25 != null ? j.pub25 : '-'}${j.pub26 != null ? ' / ' + j.pub26 : ''}</b></span>
+      </div>
+      <div class="muted" style="margin-top:6px; border-top:1px solid var(--card-border); padding-top:4px">${t("字数：", "Word Limit: ")}${escapeHtml(tWlShort(j))}</div>
+    `;
+    tip.style.display = "block";
+    moveTooltip(ev);
+  }
+  function moveTooltip(ev) {
+    const tip = document.getElementById("chart-tooltip");
+    const x = Math.min(window.innerWidth - 330, ev.clientX + 14);
+    const y = Math.min(window.innerHeight - 180, ev.clientY + 14);
+    tip.style.left = Math.max(10, x) + "px";
+    tip.style.top = Math.max(10, y) + "px";
+  }
+  function hideTooltip() { document.getElementById("chart-tooltip").style.display = "none"; }
+
+  function selectJournal(id) {
+    selectedId = id;
+    const sel = document.getElementById("detail-select");
+    if (sel) sel.value = String(id);
+    if (activeTab === "quadrant") renderScatter();
+    renderDetailCard();
+  }
+
+  function renderDetailCard() {
+    const j = DB.journals.find(x => x.id === selectedId) || DB.journals[0];
+    if (!j) return;
+    document.getElementById("detail-select").value = String(j.id);
+    const isFav = FAVS.has(j.name);
+    const inCmp = COMPARE_IDS.includes(j.id);
+    const has26 = j.pub26 !== undefined && j.pub26 !== null && j.pub26 !== "";
+    const yr26Lbl = t("2026至今", "2026 YTD");
+    const pubs = [
+      { yr: "2022", val: j.pub22 },
+      { yr: "2023", val: j.pub23 },
+      { yr: "2024", val: j.pub24 },
+      { yr: "2025", val: j.pub25 },
+      ...(has26 ? [{ yr: yr26Lbl, val: j.pub26, is26: true }] : []),
+    ];
+    const sumTotal = pubs.reduce((s, p) => s + (typeof p.val === "number" ? p.val : 0), 0);
+    const maxPub = Math.max(1, ...pubs.map(p => typeof p.val === "number" ? p.val : 0));
+    const trendPill = j.trend === "扩刊" ? "pill-green" : (j.trend === "缩刊" || j.trend === "已停刊" ? "pill-red" : "pill-blue");
+
+    document.getElementById("detail-card").innerHTML = `
+      <div>
+        <div class="flex-wrap" style="margin-bottom:4px">
+          <span class="pill ${Q_PILL[j.quartile]||''}">${j.quartile}</span>
+          <span class="pill pill-purple">${escapeHtml(tTag(j.mainTag))}</span>
+          ${j.subTag ? `<span class="pill">${escapeHtml(tTag(j.subTag))}</span>` : ""}
+          <span class="pill ${trendPill}">${escapeHtml(tTrend(j.trend))}${j.growthPct!=null ? ' ('+(j.growthPct>=0?'+':'')+j.growthPct+'%)' : ''}</span>
+        </div>
+        <div style="font-size:15px; font-weight:700; line-height:1.35">${escapeHtml(j.name)}</div>
+        <div class="muted mono" style="font-size:12px; margin-top:2px">
+          ${escapeHtml(j.short)}${j.jcrAbbr ? ' · ' + escapeHtml(j.jcrAbbr) : ''} | ISSN: ${escapeHtml(j.issn || '-')} / eISSN: ${escapeHtml(j.eissn || '-')}
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px">
+        <div class="subcard" style="text-align:center; padding:8px">
+          <div class="muted" style="font-size:11px">2025 JIF</div>
+          <div class="mono" style="font-size:17px; font-weight:700; color:${Q_COLORS[j.quartile]||'var(--fg)'}">${fmtJif(j)}</div>
+        </div>
+        <div class="subcard" style="text-align:center; padding:8px">
+          <div class="muted" style="font-size:11px">2025 JCI</div>
+          <div class="mono" style="font-size:17px; font-weight:700">${j.jci!=null ? j.jci.toFixed(2) : '-'}</div>
+        </div>
+        <div class="subcard" style="text-align:center; padding:8px">
+          <div class="muted" style="font-size:11px">${t("官方录用率", "Acceptance Rate")}</div>
+          <div class="mono" style="font-size:17px; font-weight:700; color:var(--success)">${escapeHtml(tAcc(j.accDisplay))}</div>
+        </div>
+      </div>
+
+      <!-- Editorial Timeline -->
+      <div class="subcard">
+        <div class="flex-between" style="font-size:12px; margin-bottom:6px">
+          <span style="font-weight:600">${t("审稿周期与投稿系统", "Editorial Speed & System")}</span>
+          <span class="pill">${escapeHtml(j.submissionSystem || t('未标注', 'Unlisted'))}</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; font-size:12px; text-align:center">
+          <div style="background:var(--surface); padding:6px; border-radius:6px">
+            <div class="muted" style="font-size:11px">${t("初审 First", "1st Decision")}</div>
+            <div class="mono" style="font-weight:700">${j.firstDecision!=null ? j.firstDecision + t(' 天', 'd') : t('未公开', 'N/A')}</div>
+          </div>
+          <div style="background:var(--surface); padding:6px; border-radius:6px">
+            <div class="muted" style="font-size:11px">${t("外审 Review", "Peer Review")}</div>
+            <div class="mono" style="font-weight:700">${j.reviewTime!=null ? j.reviewTime + t(' 天', 'd') : t('未公开', 'N/A')}</div>
+          </div>
+          <div style="background:var(--surface); padding:6px; border-radius:6px">
+            <div class="muted" style="font-size:11px">${t("录用 Sub→Acc", "Sub→Accept")}</div>
+            <div class="mono" style="font-weight:700">${j.subToAcc!=null ? j.subToAcc + t(' 天', 'd') : t('未公开', 'N/A')}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4/5-Year Volume Bar Chart -->
+      <div class="subcard">
+        <div class="flex-between" style="font-size:12px; margin-bottom:8px">
+          <span style="font-weight:600">${has26 ? t('近五年发文量趋势 (2022–2026至今)', '5-Year Volume Trend (2022–2026 YTD)') : t('近四年发文量趋势 (2022–2025)', '4-Year Volume Trend (2022–2025)')}</span>
+          <span class="muted mono">${has26 ? t(`5年合计 ${sumTotal} 篇`, `5-Yr Total: ${sumTotal}`) : t(`4年合计 ${sumTotal} 篇`, `4-Yr Total: ${sumTotal}`)}</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(${pubs.length},1fr); gap:6px; align-items:end; height:66px">
+          ${pubs.map(p => {
+            const isNum = typeof p.val === "number";
+            const h = isNum ? Math.max(6, Math.round((p.val / maxPub) * 44)) : 6;
+            const barBg = p.is26 ? "var(--success)" : (p.yr === "2025" ? "var(--primary)" : "var(--secondary-fg)");
+            const barOp = (p.is26 || p.yr === "2025") ? 0.95 : 0.45;
+            return `<div style="display:flex; flex-direction:column; align-items:center; gap:2px">
+              <span class="mono" style="font-size:11px; color:${isNum?'var(--fg)':'var(--muted)'}">${isNum ? p.val : escapeHtml(tPubVal(p.val))}</span>
+              <div style="width:72%; height:${h}px; border-radius:4px 4px 0 0; background:${barBg}; opacity:${barOp}"></div>
+              <span class="muted" style="font-size:11px; white-space:nowrap">${p.yr}</span>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>
+
+      <!-- Word Limit Policy -->
+      <div class="subcard">
+        <div class="flex-between" style="font-size:12px; margin-bottom:4px">
+          <span style="font-weight:600">${t("字数与篇幅限制", "Word Limit Policy")}</span>
+          <span class="pill ${j.wlUnlimited?'pill-green':'pill-blue'}">${escapeHtml(tWlShort(j))}</span>
+        </div>
+        <div class="muted" style="font-size:12px; line-height:1.45; word-break:break-word">${escapeHtml(tWlFull(j))}</div>
+      </div>
+
+      <!-- Publisher & Audit Provenance -->
+      <div style="font-size:12px; color:var(--muted); display:flex; flex-direction:column; gap:3px">
+        <div>${t("出版社：", "Publisher: ")}${escapeHtml(j.publisher)}</div>
+        ${tAuditLine(j)}
+      </div>
+
+      <!-- Personal Notes -->
+      <div>
+        <div class="muted" style="font-size:12px; margin-bottom:4px">${t("我的投稿笔记（自动保存至浏览器，导出 Excel 时同步带出）", "Personal Submission Notes (Auto-saved locally & included in Excel export)")}</div>
+        <textarea class="input" rows="2" style="width:100%; resize:vertical" placeholder="${t("记录选题偏好、导师建议或历史投稿经历...", "Record scope notes, advisor tips, or submission history...")}"
+          oninput="savePersonalNote('${escapeHtml(j.name).replace(/'/g,"\\'")}', this.value)">${escapeHtml(NOTES[j.name] || "")}</textarea>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex-wrap">
+        <button class="btn btn-sm ${isFav?'btn-active':''}" onclick="toggleFav('${escapeHtml(j.name).replace(/'/g,"\\'")}')">${isFav ? t('★ 已收藏', '★ Saved') : t('☆ 收藏', '☆ Save')}</button>
+        <button class="btn btn-sm ${inCmp?'btn-active':''}" onclick="toggleCompare(${j.id})">${inCmp ? t('✓ 已在对比', '✓ Comparing') : `${ICONS.compare}<span>${t('加入对比', 'Compare')}</span>`}</button>
+        <button class="btn btn-sm" onclick="openEditModal(${j.id})">${ICONS.edit}<span>${t("编辑指标", "Edit")}</span></button>
+        <a class="btn btn-sm" target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=source:%22${encodeURIComponent(j.name)}%22">${ICONS.search}<span>Scholar</span></a>
+      </div>
+    `;
+  }
+
+  function savePersonalNote(name, val) {
+    if (val.trim()) NOTES[name] = val;
+    else delete NOTES[name];
+    localStorage.setItem(LS_KEY_NOTES, JSON.stringify(NOTES));
+  }
+
+  function toggleFav(name) {
+    if (FAVS.has(name)) FAVS.delete(name);
+    else FAVS.add(name);
+    localStorage.setItem(LS_KEY_FAVS, JSON.stringify([...FAVS]));
+    document.getElementById("fav-count").textContent = FAVS.size;
+    renderDetailCard();
+    if (activeTab === "table") renderTable();
+  }
+
+  // ==================== TAB 2: FULL TABLE ====================
+  function sortTable(key) {
+    if (tableSort.key === key) tableSort.dir = tableSort.dir === "desc" ? "asc" : "desc";
+    else { tableSort.key = key; tableSort.dir = (key === "name" || key === "quartile" || key === "firstDecision" || key === "reviewTime" || key === "subToAcc") ? "asc" : "desc"; }
+    renderTable();
+  }
+
+  function resetTableFilters() {
+    document.getElementById("f-search").value = "";
+    document.getElementById("f-quartile").value = "ALL";
+    document.getElementById("f-domain").value = "ALL";
+    document.getElementById("f-pubgroup").value = "ALL";
+    document.getElementById("f-speed").value = "ALL";
+    document.getElementById("f-acc").value = "ALL";
+    document.getElementById("f-vol").value = "ALL";
+    document.getElementById("f-mywords").value = "";
+    document.getElementById("f-fav-only").checked = false;
+    renderTable();
+  }
+
+  function matchesWordBudget(j, myWords) {
+    if (!myWords || myWords <= 0) return true;
+    if (j.wlUnlimited) return true;
+    if (j.wlMaxEst != null) return j.wlMaxEst >= myWords;
+    return true; // keep unknown so user isn't falsely blinded, but sort/label clearly
+  }
+
+  function renderTable() {
+    const q = (document.getElementById("f-search").value || "").trim().toLowerCase();
+    const fq = document.getElementById("f-quartile").value;
+    const fd = document.getElementById("f-domain").value;
+    const fp = document.getElementById("f-pubgroup").value;
+    const fsp = document.getElementById("f-speed").value;
+    const facc = document.getElementById("f-acc").value;
+    const fvol = document.getElementById("f-vol").value;
+    const myW = Number(document.getElementById("f-mywords").value) || 0;
+    const favOnly = document.getElementById("f-fav-only").checked;
+
+    let rows = DB.journals.filter(j => {
+      if (fq !== "ALL" && j.quartile !== fq) return false;
+      if (fd !== "ALL" && j.mainTag !== fd && j.subTag !== fd) return false;
+      if (fp !== "ALL" && j.publisherGroup !== fp) return false;
+      if (fsp !== "ALL" && (j.firstDecision == null || j.firstDecision > Number(fsp))) return false;
+      if (facc === "HAS" && j.accRate == null) return false;
+      if (facc !== "ALL" && facc !== "HAS" && (j.accRate == null || j.accRate < Number(facc))) return false;
+      if (fvol === "50" && j.pub25Num < 50) return false;
+      if (fvol === "100" && j.pub25Num < 100) return false;
+      if (fvol === "GROW" && (j.growthPct == null || j.growthPct < 20)) return false;
+      if (myW > 0 && !matchesWordBudget(j, myW)) return false;
+      if (favOnly && !FAVS.has(j.name)) return false;
+      if (q) {
+        const hay = `${j.name} ${j.short} ${j.jcrAbbr} ${j.issn} ${j.eissn} ${j.publisher} ${j.mainTag} ${tTag(j.mainTag)} ${j.subTag} ${tTag(j.subTag)} ${tPubGroup(j.publisherGroup)} ${j.wordsLimited} ${j.wordsLimitedEn||""} ${j.submissionSystem}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const { key, dir } = tableSort;
+    const mult = dir === "asc" ? 1 : -1;
+    rows.sort((a, b) => {
+      let va = a[key], vb = b[key];
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      if (typeof va === "string") return va.localeCompare(vb) * mult;
+      return (va - vb) * mult;
+    });
+
+    document.querySelectorAll("[id^='sort-']").forEach(el => el.textContent = "");
+    const ind = document.getElementById("sort-" + key);
+    if (ind) ind.textContent = dir === "asc" ? "▲" : "▼";
+
+    document.getElementById("table-match-info").textContent = t(`当前筛选命中 ${rows.length} / ${DB.journals.length} 本期刊`, `Showing ${rows.length} / ${DB.journals.length} journals`);
+
+    const tbody = document.getElementById("table-body");
+    tbody.innerHTML = rows.map((j, idx) => {
+      const has26 = j.pub26 !== undefined && j.pub26 !== null && j.pub26 !== "";
+      const pVals = (has26 ? [j.pub22, j.pub23, j.pub24, j.pub25, j.pub26] : [j.pub22, j.pub23, j.pub24, j.pub25]).map(x => typeof x === "number" ? x : 0);
+      const pMax = Math.max(1, ...pVals);
+      const spark = `<span class="spark" title="2022:${tPubVal(j.pub22)} | 2023:${tPubVal(j.pub23)} | 2024:${tPubVal(j.pub24)} | 2025:${tPubVal(j.pub25)}${has26 ? ' | ' + t('2026至今:', '2026 YTD:') + j.pub26 : ''}">${pVals.map((v,i) => `<span class="spark-bar" style="height:${Math.max(3, Math.round(v/pMax*20))}px; background:${i===4?'var(--success)':(i===3?'var(--primary)':'var(--muted)')}"></span>`).join("")}</span>`;
+      const gColor = j.growthPct == null ? "var(--muted)" : (j.growthPct >= 20 ? "var(--success)" : (j.growthPct <= -15 ? "var(--error)" : "var(--muted)"));
+      const isFav = FAVS.has(j.name);
+      const inCmp = COMPARE_IDS.includes(j.id);
+      return `<tr>
+        <td class="mono muted">${idx + 1}</td>
+        <td style="min-width:210px; max-width:290px">
+          <div style="font-weight:600; cursor:pointer; color:var(--fg)" onclick="inspectAndJump(${j.id})">
+            ${escapeHtml(j.name)}
+          </div>
+          <div class="muted mono" style="font-size:11px">
+            <b>${escapeHtml(j.short)}</b> · ${escapeHtml(j.issn || j.eissn || '')}${NOTES[j.name] ? t(' · 📝有笔记', ' · 📝 Note') : ''}
+          </div>
+        </td>
+        <td class="num mono" style="font-weight:700; color:${Q_COLORS[j.quartile]||'var(--fg)'}">${fmtJif(j)}</td>
+        <td><span class="pill ${Q_PILL[j.quartile]||''}">${j.quartile}</span></td>
+        <td class="num mono">${j.jci != null ? j.jci.toFixed(2) : '-'}</td>
+        <td style="white-space:nowrap">
+          <span class="pill pill-purple">${escapeHtml(tTag(j.mainTag))}</span>
+          ${j.subTag ? `<span class="pill" style="margin-left:3px">${escapeHtml(tTag(j.subTag))}</span>` : ""}
+        </td>
+        <td class="num" style="white-space:nowrap">
+          <span class="mono" style="font-weight:600; margin-right:5px">${j.pub25 != null ? j.pub25 : '-'}${has26 ? `<span style="color:var(--success)">/${j.pub26}</span>` : ''}</span>
+          ${spark}
+          <span class="mono" style="font-size:11px; color:${gColor}; margin-left:4px">${j.growthPct != null ? (j.growthPct>=0?'+':'')+j.growthPct+'%' : ''}</span>
+        </td>
+        <td class="num mono" style="color:${j.firstDecision!=null && j.firstDecision<=14 ? 'var(--success)' : 'inherit'}">${j.firstDecision != null ? j.firstDecision : '-'}</td>
+        <td class="num mono">${j.reviewTime != null ? j.reviewTime : '-'}</td>
+        <td class="num mono">${j.subToAcc != null ? j.subToAcc : '-'}</td>
+        <td class="num mono" style="font-weight:600; color:${j.accRate!=null && j.accRate>=15 ? 'var(--success)' : 'inherit'}">${escapeHtml(tAcc(j.accDisplay))}</td>
+        <td style="min-width:155px; max-width:230px" title="${escapeHtml(tWlFull(j))}">
+          <span class="pill ${j.wlUnlimited?'pill-green':''}" style="max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">${escapeHtml(tWlShort(j))}</span>
+        </td>
+        <td style="min-width:140px; max-width:190px">
+          <div style="font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis" title="${escapeHtml(j.submissionSystem)}">${escapeHtml(j.submissionSystem || '-')}</div>
+          <div class="muted" style="font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis" title="${escapeHtml(j.publisher)}">${escapeHtml(tPubGroup(j.publisherGroup))}</div>
+        </td>
+        <td style="white-space:nowrap; text-align:center">
+          <button class="btn btn-icon ${isFav?'btn-active':''}" title="${t("收藏", "Save")}" onclick="toggleFav('${escapeHtml(j.name).replace(/'/g,"\\'")}')">${isFav?'★':'☆'}</button>
+          <button class="btn btn-icon ${inCmp?'btn-active':''}" title="${t("加入横向对比", "Compare")}" onclick="toggleCompare(${j.id})">${ICONS.compare}</button>
+          <button class="btn btn-icon" title="${t("编辑指标", "Edit")}" onclick="openEditModal(${j.id})">${ICONS.edit}</button>
+        </td>
+      </tr>`;
+    }).join("");
+  }
+
+  function inspectAndJump(id) {
+    selectedId = id;
+    switchTab("quadrant");
+  }
+
+  // ==================== COMPARE DRAWER ====================
+  function toggleCompare(id) {
+    const i = COMPARE_IDS.indexOf(id);
+    if (i >= 0) COMPARE_IDS.splice(i, 1);
+    else {
+      if (COMPARE_IDS.length >= 5) { showToast(t("最多支持同时对比 5 本期刊，请先移除一本。", "Up to 5 journals can be compared at once. Please remove one first.")); return; }
+      COMPARE_IDS.push(id);
+    }
+    document.getElementById("compare-count").textContent = COMPARE_IDS.length;
+    renderCompareDrawer();
+    renderDetailCard();
+    if (activeTab === "table") renderTable();
+  }
+  function clearCompare() {
+    COMPARE_IDS = [];
+    document.getElementById("compare-count").textContent = "0";
+    document.getElementById("compare-drawer").classList.add("hidden");
+    renderDetailCard();
+    if (activeTab === "table") renderTable();
+  }
+  function toggleCompareDrawer(force) {
+    const el = document.getElementById("compare-drawer");
+    if (force === false) { el.classList.add("hidden"); return; }
+    if (!COMPARE_IDS.length) { showToast(t("请先在总表或档案卡片中点击 ⚖️ 加入至少 1 本期刊。", "Click ⚖️ in the table or profile card to add at least 1 journal first.")); return; }
+    el.classList.toggle("hidden");
+    renderCompareDrawer();
+  }
+  function renderCompareDrawer() {
+    const el = document.getElementById("compare-content");
+    const items = COMPARE_IDS.map(id => DB.journals.find(x => x.id === id)).filter(Boolean);
+    if (!items.length) { el.innerHTML = ""; return; }
+    const rows = [
+      [t("分区 / 2025 JIF / JCI", "Quartile / 2025 JIF / JCI"), j => `<span class="pill ${Q_PILL[j.quartile]||''}">${j.quartile}</span> <b class="mono">${fmtJif(j)}</b> / ${j.jci!=null?j.jci.toFixed(2):'-'}`],
+      [t("研究方向", "Research Subfield"), j => `${escapeHtml(tTag(j.mainTag))}${j.subTag?' · '+escapeHtml(tTag(j.subTag)):''}`],
+      [t("2022–2026至今 发文量", "Volume (2022–2026 YTD)"), j => `<span class="mono">${escapeHtml(tPubVal(j.pub22))} → ${escapeHtml(tPubVal(j.pub23))} → ${escapeHtml(tPubVal(j.pub24))} → <b>${escapeHtml(tPubVal(j.pub25))}</b>${j.pub26!=null ? ' → <b style="color:var(--success)">'+j.pub26+'</b>' : ''}</span> (${escapeHtml(tTrend(j.trend))})`],
+      [t("初审 / 外审 / 录用(天)", "1st Dec / Review / Acc (d)"), j => `<span class="mono">${j.firstDecision??'-'} / ${j.reviewTime??'-'} / ${j.subToAcc??'-'}</span>`],
+      [t("官方录用率", "Acceptance Rate"), j => `<b class="mono" style="color:var(--success)">${escapeHtml(tAcc(j.accDisplay))}</b>`],
+      [t("字数限制", "Word Limit"), j => `<div style="max-width:240px; white-space:normal">${escapeHtml(tWlFull(j))}</div>`],
+      [t("投稿系统 / 出版社", "System / Publisher"), j => `${escapeHtml(j.submissionSystem||'-')}<br><span class="muted">${escapeHtml(tPubGroup(j.publisherGroup))}</span>`],
+      ["ISSN / eISSN", j => `<span class="mono">${escapeHtml(j.issn||'-')} / ${escapeHtml(j.eissn||'-')}</span>`],
+    ];
+    el.innerHTML = `<table><thead><tr><th style="width:150px">${t("对比维度", "Metric")}</th>${items.map(j => `<th>${escapeHtml(j.short)} · ${escapeHtml(j.name.slice(0,26))} <button class="btn btn-icon" style="margin-left:4px" onclick="toggleCompare(${j.id})">✕</button></th>`).join("")}</tr></thead>
+      <tbody>${rows.map(([lbl, fn]) => `<tr><td style="font-weight:600; color:var(--muted)">${lbl}</td>${items.map(j => `<td>${fn(j)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+
+  // ==================== TAB 3: WEIGHT SIMULATOR ====================
+  function applyPreset(w1, w2, w3, w4, w5) {
+    document.getElementById("w-impact").value = w1;
+    document.getElementById("w-speed").value = w2;
+    document.getElementById("w-acc").value = w3;
+    document.getElementById("w-vol").value = w4;
+    document.getElementById("w-wl").value = w5;
+    updateSandbox();
+  }
+
+  function updateSandbox() {
+    const wImp = Number(document.getElementById("w-impact").value);
+    const wSpd = Number(document.getElementById("w-speed").value);
+    const wAcc = Number(document.getElementById("w-acc").value);
+    const wVol = Number(document.getElementById("w-vol").value);
+    const wWl  = Number(document.getElementById("w-wl").value);
+    const sumW = Math.max(1, wImp + wSpd + wAcc + wVol + wWl);
+
+    document.getElementById("w-impact-val").textContent = Math.round(wImp / sumW * 100) + "%";
+    document.getElementById("w-speed-val").textContent  = Math.round(wSpd / sumW * 100) + "%";
+    document.getElementById("w-acc-val").textContent    = Math.round(wAcc / sumW * 100) + "%";
+    document.getElementById("w-vol-val").textContent    = Math.round(wVol / sumW * 100) + "%";
+    document.getElementById("w-wl-val").textContent     = Math.round(wWl / sumW * 100) + "%";
+
+    const sbQ = document.getElementById("sb-quartile").value;
+    const sbD = document.getElementById("sb-domain").value;
+    const sbW = Number(document.getElementById("sb-words").value) || 0;
+    const sbMaxFd = Number(document.getElementById("sb-maxfd").value) || 0;
+
+    let pool = DB.journals.filter(j => {
+      if (j.trend === "已停刊") return false;
+      if (sbQ === "Q1" && j.quartile !== "Q1") return false;
+      if (sbQ === "Q1Q2" && !["Q1","Q2"].includes(j.quartile)) return false;
+      if (sbQ === "Q2Q3" && !["Q2","Q3"].includes(j.quartile)) return false;
+      if (sbD !== "ALL" && j.mainTag !== sbD && j.subTag !== sbD) return false;
+      if (sbW > 0 && !matchesWordBudget(j, sbW)) return false;
+      if (sbMaxFd > 0 && (j.firstDecision == null || j.firstDecision > sbMaxFd)) return false;
+      return true;
+    });
+
+    // Compute normalized 0..100 sub-scores
+    const scored = pool.map(j => {
+      const sImp = Math.min(100, (Math.log10((j.jif || 0.1) + 1) / Math.log10(20)) * 65 + Math.min(35, (j.jci || 0) * 10));
+      const sSpd = j.firstDecision != null ? Math.max(5, Math.min(100, 100 - Math.log10(j.firstDecision + 1) / Math.log10(160) * 95)) : 45;
+      const sAcc = j.accRate != null ? Math.min(100, (j.accRate / 35) * 100) : 42;
+      const gBonus = j.growthPct != null ? Math.max(-15, Math.min(25, j.growthPct / 4)) : 0;
+      const sVol = Math.max(5, Math.min(100, (Math.log10((j.pub25Num || 1) + 1) / Math.log10(400)) * 80 + gBonus));
+      const sWl  = j.wlUnlimited ? 100 : (j.wlMaxEst != null ? Math.min(95, (j.wlMaxEst / 12000) * 95) : 55);
+      const total = (sImp * wImp + sSpd * wSpd + sAcc * wAcc + sVol * wVol + sWl * wWl) / sumW;
+      return { j, total, sImp, sSpd, sAcc, sVol, sWl };
+    }).sort((a,b) => b.total - a.total);
+
+    document.getElementById("sandbox-summary").textContent = t(`符合硬约束候选刊：${scored.length} 本（展示综合得分前 ${Math.min(30, scored.length)} 名）`, `Matched ${scored.length} journals (Top ${Math.min(30, scored.length)} by weighted score)`);
+
+    const el = document.getElementById("sandbox-bars");
+    if (!scored.length) {
+      el.innerHTML = `<div class="muted" style="padding:24px; text-align:center">${t("没有期刊同时满足当前硬性条件，请适当放宽字数或初审天数限制。", "No journals match all hard constraints. Try relaxing word count or first-decision limits.")}</div>`;
+      return;
+    }
+    el.innerHTML = scored.slice(0, 30).map((item, idx) => {
+      const j = item.j;
+      const col = Q_COLORS[j.quartile] || "var(--primary)";
+      return `<div class="subcard" style="padding:9px 12px; cursor:pointer" onclick="inspectAndJump(${j.id})">
+        <div class="flex-between" style="margin-bottom:5px">
+          <div class="flex-wrap" style="gap:6px">
+            <span class="mono" style="font-weight:700; width:24px; color:var(--muted)">#${idx+1}</span>
+            <span class="pill ${Q_PILL[j.quartile]||''}">${j.quartile}</span>
+            <strong style="font-size:13px">${escapeHtml(j.name)}</strong>
+            <span class="muted mono" style="font-size:11px">(${escapeHtml(j.short)})</span>
+          </div>
+          <span class="mono" style="font-size:14px; font-weight:700; color:${col}">${item.total.toFixed(1)}${t(" 分", " pts")}</span>
+        </div>
+        <div class="bar-track" style="margin-bottom:6px">
+          <div class="bar-fill" style="width:${item.total.toFixed(1)}%; background:${col}"></div>
+        </div>
+        <div class="flex-wrap muted mono" style="font-size:11px; gap:12px">
+          <span>JIF ${fmtJif(j)}</span>
+          <span>${t("初审", "1st Dec")} ${j.firstDecision!=null ? j.firstDecision+t('天', 'd') : '-'}</span>
+          <span>${t("录用率", "Acc")} ${escapeHtml(tAcc(j.accDisplay))}</span>
+          <span>${t("2025发文", "2025 Vol")} ${j.pub25??'-'}${j.pub26!=null ? t(' · 2026至今 ', ' · 2026 YTD ')+j.pub26 : ''}${j.growthPct!=null ? ' ('+(j.growthPct>=0?'+':'')+j.growthPct+'%)' : ''}</span>
+          <span>${t("字数：", "Words: ")}${escapeHtml(tWlShort(j))}</span>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  // ==================== TAB 4: 14 SUB-DOMAINS ====================
+  function renderDomains() {
+    const groups = {};
+    DB.journals.forEach(j => {
+      if (!groups[j.mainTag]) groups[j.mainTag] = [];
+      groups[j.mainTag].push(j);
+    });
+    const rows = Object.entries(groups).map(([tag, arr]) => {
+      const q1 = arr.filter(x => x.quartile === "Q1").length;
+      const q2 = arr.filter(x => x.quartile === "Q2").length;
+      const q3 = arr.filter(x => x.quartile === "Q3").length;
+      const q4 = arr.filter(x => x.quartile === "Q4").length;
+      const jifs = arr.map(x => x.jif).filter(x => typeof x === "number");
+      const jcis = arr.map(x => x.jci).filter(x => typeof x === "number");
+      const fds  = arr.map(x => x.firstDecision).filter(x => typeof x === "number");
+      const accs = arr.map(x => x.accRate).filter(x => typeof x === "number");
+      const sum25 = arr.reduce((s,x) => s + (typeof x.pub25 === "number" ? x.pub25 : 0), 0);
+      let g22 = 0, g25 = 0;
+      arr.forEach(x => { if (typeof x.pub22 === "number" && x.pub22 > 0 && typeof x.pub25 === "number") { g22 += x.pub22; g25 += x.pub25; } });
+      const gPct = g22 > 0 ? ((g25 - g22) / g22 * 100) : null;
+      return { tag, n: arr.length, q1, q2, q3, q4, medJif: median(jifs), maxJif: Math.max(...jifs, 0), medJci: median(jcis), sum25, gPct, medFd: median(fds), medAcc: median(accs) };
+    }).sort((a,b) => b.n - a.n);
+
+    document.getElementById("domains-body").innerHTML = rows.map(r => `<tr>
+      <td><span class="pill pill-purple" style="font-weight:600">${escapeHtml(tTag(r.tag))}</span></td>
+      <td class="num mono" style="font-weight:700">${r.n}</td>
+      <td class="num mono">${r.q1} <span class="muted">(${Math.round(r.q1/r.n*100)}%)</span></td>
+      <td class="num mono"><b>${r.medJif!=null?r.medJif.toFixed(1):'-'}</b> <span class="muted">/ ${r.maxJif.toFixed(1)}</span></td>
+      <td class="num mono">${r.medJci!=null?r.medJci.toFixed(2):'-'}</td>
+      <td class="num mono" style="font-weight:600">${r.sum25.toLocaleString()}</td>
+      <td class="num mono" style="color:${r.gPct==null?'var(--muted)':(r.gPct>=0?'var(--success)':'var(--error)')}">${r.gPct!=null ? (r.gPct>=0?'+':'')+r.gPct.toFixed(1)+'%' : '-'}</td>
+      <td class="num mono">${r.medFd!=null ? Math.round(r.medFd)+t(' 天', 'd') : '-'}</td>
+      <td class="num mono">${r.medAcc!=null ? r.medAcc.toFixed(1)+'%' : '-'}</td>
+      <td>
+        <div style="display:flex; height:10px; border-radius:99px; overflow:hidden; background:var(--surface)">
+          <div style="width:${r.q1/r.n*100}%; background:var(--success)" title="Q1: ${r.q1}"></div>
+          <div style="width:${r.q2/r.n*100}%; background:var(--chart-1)" title="Q2: ${r.q2}"></div>
+          <div style="width:${r.q3/r.n*100}%; background:var(--warning)" title="Q3: ${r.q3}"></div>
+          <div style="width:${r.q4/r.n*100}%; background:var(--error)" title="Q4: ${r.q4}"></div>
+        </div>
+      </td>
+      <td style="white-space:nowrap">
+        <button class="btn btn-sm" onclick="drillDomain('${escapeHtml(r.tag).replace(/'/g,"\\'")}', 'quadrant')">${t("看散点", "Scatter")}</button>
+        <button class="btn btn-sm" onclick="drillDomain('${escapeHtml(r.tag).replace(/'/g,"\\'")}', 'table')">${t("看列表", "Table")}</button>
+      </td>
+    </tr>`).join("");
+  }
+
+  function drillDomain(tag, dest) {
+    if (dest === "quadrant") {
+      document.getElementById("chart-domain-filter").value = tag;
+      switchTab("quadrant");
+    } else {
+      resetTableFilters();
+      document.getElementById("f-domain").value = tag;
+      switchTab("table");
+    }
+  }
+
+  // ==================== TAB 5: QUARTERLY UPDATE & AUDIT LOG ====================
+  function renderVersionCenter() {
+    const meta = DB.meta || {};
+    document.getElementById("version-status-box").innerHTML = `
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px">
+        <div><span class="muted">${t("当前数据版本：", "Current Version: ")}</span><b>${escapeHtml(tVersion(meta.version || '-'))}</b></div>
+        <div><span class="muted">${t("最后核验日期：", "Last Verified: ")}</span><b class="mono">${escapeHtml(meta.updatedAt || '-')}</b></div>
+        <div><span class="muted">${t("下次建议更新：", "Next Due: ")}</span><b class="mono" style="color:var(--primary)">${escapeHtml(meta.nextUpdateDue || '-')}</b></div>
+        <div><span class="muted">${t("收录期刊总数：", "Total Journals: ")}</span><b class="mono">${DB.journals.length}${t(" 本", "")}</b></div>
+      </div>
+      ${DB.versionHistory && DB.versionHistory.length ? `
+        <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--card-border); font-size:12px">
+          <b>${t("最近季度同步记录：", "Recent Quarterly Syncs:")}</b>
+          ${DB.versionHistory.slice(0,3).map(h => `<div class="muted">• ${escapeHtml(h.date)}${t(`：新增 ${h.addedCount} · 移除 ${h.removedCount} · 变更 ${h.changedCount} 刊`, `: +${h.addedCount} added · -${h.removedCount} removed · ${h.changedCount} updated`)}</div>`).join("")}
+        </div>` : ""}
+    `;
+
+    const snaps = JSON.parse(localStorage.getItem(LS_KEY_SNAPS) || "[]");
+    const box = document.getElementById("snapshots-list");
+    if (!snaps.length) {
+      box.innerHTML = `<div class="muted" style="font-size:12px; padding:10px; background:var(--bg); border-radius:8px">${t("暂无历史回滚快照。当你导入新版 Excel 或在线修改数据时，系统会自动为你保留旧版本快照。", "No rollback snapshots yet. Importing an updated Excel or editing metrics automatically creates a restore point here.")}</div>`;
+    } else {
+      box.innerHTML = snaps.map((s, idx) => `
+        <div class="subcard flex-between" style="padding:8px 10px; font-size:12px">
+          <div><b>${escapeHtml(s.label)}</b> <span class="muted mono">(${s.savedAt} · ${s.count}${t(" 刊", " journals")})</span></div>
+          <button class="btn btn-sm" onclick="rollbackSnapshot(${idx})">${t("回滚到此版本", "Rollback")}</button>
+        </div>
+      `).join("");
+    }
+  }
+
+  function rollbackSnapshot(idx) {
+    const snaps = JSON.parse(localStorage.getItem(LS_KEY_SNAPS) || "[]");
+    if (!snaps[idx]) return;
+    DB = JSON.parse(JSON.stringify(snaps[idx].data));
+    localStorage.setItem(LS_KEY_DATA, JSON.stringify(DB));
+    refreshAllUI();
+    showToast(t(`已回滚至快照：${snaps[idx].label}`, `Rolled back to snapshot: ${snaps[idx].label}`));
+  }
+
+  function resetToDiskBaseline() {
+    if (!window.EDUCATION_JCR_DATA) { showToast(t("未检测到磁盘 journals_data.js。", "Disk journals_data.js not found.")); return; }
+    DB = JSON.parse(JSON.stringify(window.EDUCATION_JCR_DATA));
+    localStorage.setItem(LS_KEY_DATA, JSON.stringify(DB));
+    refreshAllUI();
+    showToast(t("已恢复至本地 journals_data.js 原始核验版本。", "Restored local journals_data.js baseline."));
+  }
+
+  // ==================== DRAG & DROP EXCEL / JSON IMPORTER ====================
+  const dz = document.getElementById("dropzone");
+  dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+  dz.addEventListener("drop", e => {
+    e.preventDefault(); dz.classList.remove("dragover");
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFileSelect(e.dataTransfer.files[0]);
+  });
+
+  function parseWordLimitJS(text) {
+    if (!text || !String(text).trim()) return { type: "unknown", max_words_est: null, display: "未说明", unlimited: false };
+    const t = String(text).trim(), tl = t.toLowerCase();
+    if (/无限制|无硬性|无固定|no strict|no rigid|no word limit|no fixed|unrestricted/i.test(tl)) {
+      return { type: "unlimited", max_words_est: 99999, display: "无限制", unlimited: true };
+    }
+    const tn = t.replace(/(\d)[,.](\d{3})\b/g, "$1$2");
+    const mW = tn.match(/\b(\d{4,5})\b/g);
+    if (mW && /word|词|字/i.test(tn)) {
+      const mx = Math.max(...mW.map(Number).filter(n => n >= 1000 && n <= 30000));
+      if (isFinite(mx)) return { type: "words", max_words_est: mx, display: `≤ ${mx.toLocaleString()} 词`, unlimited: false };
+    }
+    const mP = tn.match(/(\d{1,2})\s*(?:double-spaced\s+)?(?:pages?|页)/i);
+    if (mP) {
+      const pg = Number(mP[1]);
+      return { type: "pages", max_words_est: pg * 260, display: `≤ ${pg} 页 (约 ${(pg*260).toLocaleString()} 词)`, unlimited: false };
+    }
+    return { type: "other", max_words_est: null, display: t.slice(0, 24), unlimited: false };
+  }
+
+  function normPubGroupJS(pub) {
+    const p = String(pub || "").toUpperCase();
+    if (p.includes("TAYLOR") || p.includes("ROUTLEDGE")) return "Taylor & Francis";
+    if (p.includes("SPRINGER") || p.includes("BMC") || p.includes("PALGRAVE") || p.includes("NATURE")) return "Springer Nature";
+    if (p.includes("SAGE")) return "SAGE";
+    if (p.includes("WILEY")) return "Wiley";
+    if (p.includes("ELSEVIER") || p.includes("PERGAMON")) return "Elsevier";
+    if (p.includes("EMERALD")) return "Emerald";
+    if (p.includes("CAMBRIDGE")) return "Cambridge Univ. Press";
+    if (p.includes("OXFORD")) return "Oxford Univ. Press";
+    if (/UNIV|PRESS|HARVARD|MIT/.test(p)) return "大学出版社";
+    return "学会/独立出版";
+  }
+
+  function handleFileSelect(file) {
+    if (!file) return;
+    if (file.name.endsWith(".json")) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const journals = parsed.journals || parsed;
+          if (!Array.isArray(journals) || !journals.length) throw new Error("JSON 中未包含有效 journals 数组");
+          previewImportedJournals(journals, file.name);
+        } catch (err) { showToast("JSON 解析失败：" + err.message); }
+      };
+      reader.readAsText(file, "utf-8");
+      return;
+    }
+    if (typeof XLSX === "undefined") { showToast("离线 XLSX 解析库未加载，请确认 vendor/xlsx.full.min.js 存在。"); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
+        const sheetName = wb.SheetNames.includes("总表") ? "总表" : wb.SheetNames[0];
+        const rawRows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { defval: "" });
+        const journals = rawRows.filter(r => String(r["Journal name"] || "").trim()).map((r, idx) => {
+          const name = String(r["Journal name"]).trim();
+          const jifRaw = r["2025 JIF"] ?? r["JIF"] ?? "";
+          const jifNum = String(jifRaw).trim() === "<0.1" ? 0.05 : (jifRaw === "" ? null : Number(jifRaw));
+          const jciRaw = r["2025 JCI"] ?? r["JCI"] ?? "";
+          const jciNum = jciRaw === "" ? null : Number(jciRaw);
+          const p = (k) => { const v = r[k]; if (v === "" || v == null) return null; const n = Number(v); return isNaN(n) ? String(v) : Math.round(n); };
+          const p22 = p("2022发文量"), p23 = p("2023发文量"), p24 = p("2024年发文量"), p25 = p("2025年发文量"), p26 = p("2026年发文量") ?? p("2026发文量");
+          const gPct = (typeof p22 === "number" && p22 > 0 && typeof p25 === "number") ? Number(((p25 - p22) / p22 * 100).toFixed(1)) : null;
+          const accRaw = r["Acc rate (录用率)"] ?? r["Acc rate"] ?? "";
+          let accRate = null, accDisp = "-";
+          if (accRaw !== "" && accRaw != null) {
+            if (typeof accRaw === "number") { accRate = Number((accRaw <= 1 ? accRaw * 100 : accRaw).toFixed(2)); accDisp = accRate + "%"; }
+            else { const m = String(accRaw).match(/(\d+(?:\.\d+)?)\s*%/); if (m) { accRate = Number(m[1]); accDisp = accRate + "%"; } else accDisp = String(accRaw); }
+          }
+          const wlRaw = String(r["words limited"] || "").trim();
+          const wlM = parseWordLimitJS(wlRaw);
+          const arrb = String(r["Arrb"] || "").trim();
+          const short = arrb || name.split(/\s+/).filter(w => w.length > 2).map(w => w[0].toUpperCase()).join("").slice(0, 5) || name.slice(0, 6);
+          const publisher = String(r["Publisher"] || r["出版社"] || "").trim();
+          const intOrNull = (v) => (v === "" || v == null || isNaN(Number(v))) ? null : Math.round(Number(v));
+          if (r["我的备注"]) NOTES[name] = String(r["我的备注"]);
+          return {
+            id: idx + 1, rowId: idx + 2, name, short, arrb,
+            jif: isNaN(jifNum) ? null : jifNum,
+            jifDisplay: String(jifRaw).trim() === "<0.1" ? "<0.1" : (jifNum != null && !isNaN(jifNum) ? jifNum.toFixed(1) : "-"),
+            quartile: String(r["JIF Quartile"] || "").trim(),
+            jci: isNaN(jciNum) ? null : jciNum,
+            mainTag: String(r["主标签"] || "其他").trim(),
+            subTag: String(r["副标签"] || "").replace(/^[—-]$/, "").trim(),
+            pub22: p22, pub23: p23, pub24: p24, pub25: p25, pub26: p26,
+            pub25Num: typeof p25 === "number" ? p25 : 0,
+            pub26Num: typeof p26 === "number" ? p26 : 0,
+            pub4y: [p22,p23,p24,p25].filter(x => typeof x === "number").reduce((a,b)=>a+b, 0),
+            pub5y: [p22,p23,p24,p25,p26].filter(x => typeof x === "number").reduce((a,b)=>a+b, 0),
+            growthPct: gPct, trend: gPct == null ? "稳健" : (gPct >= 20 ? "扩刊" : (gPct <= -15 ? "缩刊" : "稳健")),
+            wordsLimited: wlRaw, wlType: wlM.type, wlMaxEst: wlM.max_words_est, wlShort: wlM.display, wlUnlimited: wlM.unlimited,
+            firstDecision: intOrNull(r["First decision"]), reviewTime: intOrNull(r["Review time"]), subToAcc: intOrNull(r["Submission to acc"]),
+            accRate, accDisplay: accDisp,
+            submissionSystem: String(r["投稿系统"] || "").trim(),
+            publisher, publisherGroup: normPubGroupJS(publisher),
+            jcrAbbr: String(r["JCR Abbreviation"] || "").trim(),
+            issn: String(r["ISSN"] || "").trim(), eissn: String(r["eISSN"] || "").trim(),
+            category: String(r["Category"] || "EDUCATION & EDUCATIONAL RESEARCH").trim(),
+            auditStatus: "季度导入更新", auditChanged: "", auditNote: `从 ${file.name} 导入`, evidenceUrls: []
+          };
+        });
+        if (!journals.length) throw new Error("未在工作表中识别到有效期刊行（请确保首行包含 Journal name 列）");
+        previewImportedJournals(journals, file.name);
+      } catch (err) {
+        showToast("Excel 解析失败：" + err.message);
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function previewImportedJournals(newJournals, filename) {
+    const oldMap = new Map(DB.journals.map(j => [j.name.toLowerCase(), j]));
+    const newMap = new Map(newJournals.map(j => [j.name.toLowerCase(), j]));
+    const added = newJournals.filter(j => !oldMap.has(j.name.toLowerCase()));
+    const removed = DB.journals.filter(j => !newMap.has(j.name.toLowerCase()));
+    const changed = [];
+    const fields = [
+      ["jifDisplay","JIF"],["quartile",t("分区","Quartile")],["pub25",t("2025发文","2025 Vol")],
+      ["firstDecision",t("初审","1st Dec")],["reviewTime",t("外审","Review")],
+      ["accDisplay",t("录用率","Acc Rate")],["wordsLimited",t("字数限制","Word Limit")],
+      ["submissionSystem",t("投稿系统","System")]
+    ];
+    newJournals.forEach(nj => {
+      const oj = oldMap.get(nj.name.toLowerCase());
+      if (!oj) return;
+      const diffs = [];
+      fields.forEach(([k, lbl]) => {
+        if (String(oj[k] ?? "") !== String(nj[k] ?? "")) diffs.push(`${lbl}: ${oj[k] ?? '-'} → ${nj[k] ?? '-'}`);
+      });
+      if (diffs.length) changed.push({ name: nj.name, diffs });
+    });
+
+    PENDING_IMPORT = { journals: newJournals, filename, added, removed, changed };
+    const box = document.getElementById("import-preview");
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <div class="flex-between">
+        <strong>${t(`🔍 季度变更预检报告（${escapeHtml(filename)}）`, `🔍 Quarterly Diff Preview (${escapeHtml(filename)})`)}</strong>
+        <span class="mono" style="font-size:12px">${t(`共解析 ${newJournals.length} 刊`, `Parsed ${newJournals.length} journals`)}</span>
+      </div>
+      <div class="flex-wrap">
+        <span class="pill pill-green">${t(`新增期刊：${added.length}`, `Added: ${added.length}`)}</span>
+        <span class="pill pill-red">${t(`移除期刊：${removed.length}`, `Removed: ${removed.length}`)}</span>
+        <span class="pill pill-amber">${t(`指标变动：${changed.length} 刊`, `Updated: ${changed.length}`)}</span>
+      </div>
+      ${changed.length ? `<div style="max-height:130px; overflow-y:auto; font-size:11px; background:var(--surface); padding:8px; border-radius:6px">
+        ${changed.slice(0, 20).map(c => `<div><b>${escapeHtml(c.name)}</b>: ${escapeHtml(c.diffs.slice(0,3).join("; "))}</div>`).join("")}
+        ${changed.length > 20 ? `<div class="muted">${t(`…以及其余 ${changed.length - 20} 本变动期刊`, `…and ${changed.length - 20} more updated journals`)}</div>` : ""}
+      </div>` : `<div class="muted" style="font-size:12px">${t("所有字段与当前版本完全一致。", "All fields match the current dataset.")}</div>`}
+      <div class="flex-wrap">
+        <button class="btn btn-primary" onclick="confirmApplyImport()">${t("✓ 确认应用此季度更新（旧版自动存档快照）", "✓ Apply Update (Auto-Snapshot Previous Version)")}</button>
+        <button class="btn" onclick="cancelImport()">${t("取消", "Cancel")}</button>
+      </div>
+    `;
+  }
+
+  function confirmApplyImport() {
+    if (!PENDING_IMPORT) return;
+    const prevVer = DB.meta.version || DB.meta.updatedAt || "旧版本";
+    persistLocal(`更新前自动备份 (${prevVer})`);
+    const now = new Date();
+    const today = now.toISOString().slice(0, 10);
+    const due = new Date(now.getTime() + 90 * 86400000).toISOString().slice(0, 10);
+    const qLabel = `${now.getFullYear()}-Q${Math.floor(now.getMonth()/3)+1}`;
+
+    DB.versionHistory = DB.versionHistory || [];
+    DB.versionHistory.unshift({
+      date: now.toISOString().slice(0, 16).replace("T", " "),
+      prevVersion: prevVer,
+      addedCount: PENDING_IMPORT.added.length,
+      removedCount: PENDING_IMPORT.removed.length,
+      changedCount: PENDING_IMPORT.changed.length,
+    });
+    DB.meta = {
+      ...DB.meta,
+      version: `${qLabel} 季度更新版`,
+      updatedAt: today,
+      updatedTimestamp: now.toISOString().slice(0,19).replace("T"," "),
+      nextUpdateDue: due,
+      sourceExcel: PENDING_IMPORT.filename,
+      totalJournals: PENDING_IMPORT.journals.length,
+    };
+    DB.journals = PENDING_IMPORT.journals;
+    PENDING_IMPORT = null;
+    localStorage.setItem(LS_KEY_NOTES, JSON.stringify(NOTES));
+    persistLocal(null);
+    document.getElementById("import-preview").classList.add("hidden");
+    refreshAllUI();
+    showToast(t(`季度更新已生效（${DB.journals.length} 刊）！建议点击「永久保存为 journals_data.js」落盘。`, `Quarterly update applied (${DB.journals.length} journals)! Click "Save journals_data.js Locally" to persist.`));
+  }
+
+  function cancelImport() {
+    PENDING_IMPORT = null;
+    document.getElementById("import-preview").classList.add("hidden");
+  }
+
+  // ==================== EXPORT & DIRECT FILE SAVE ====================
+  async function saveJournalsDataJs() {
+    const content = "// Auto-saved from Education SSCI Hub\nwindow.EDUCATION_JCR_DATA = " + JSON.stringify(DB) + ";\n";
+    if (window.showSaveFilePicker) {
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: "journals_data.js",
+          types: [{ description: "JavaScript Data File", accept: { "text/javascript": [".js"] } }]
+        });
+        const w = await handle.createWritable();
+        await w.write(content);
+        await w.close();
+        showToast(t("已直接覆盖保存 journals_data.js 到本地硬盘！", "Saved journals_data.js directly to disk!"));
+        return;
+      } catch (e) {
+        if (e.name === "AbortError") return;
+      }
+    }
+    const blob = new Blob([content], { type: "text/javascript;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "journals_data.js";
+    a.click();
+    showToast(t("已下载 journals_data.js，将其覆盖放入网站文件夹即可永久生效。", "Downloaded journals_data.js — replace the file in your website folder to persist."));
+  }
+
+  function exportJsonBackup() {
+    const blob = new Blob([JSON.stringify(DB, null, 2)], { type: "application/json;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `Education_SSCI_snapshot_${DB.meta.updatedAt || "export"}.json`;
+    a.click();
+    showToast(t("JSON 快照已导出。", "JSON snapshot exported."));
+  }
+
+  function exportExcel() {
+    if (typeof XLSX === "undefined") { showToast(t("未加载离线 XLSX 导出库。", "Offline XLSX library not loaded.")); return; }
+    const rows = DB.journals.map(j => ({
+      "Journal name": j.name,
+      "2025 JIF": j.jifDisplay === "<0.1" ? "<0.1" : (j.jif ?? ""),
+      "JIF Quartile": j.quartile,
+      "2025 JCI": j.jci ?? "",
+      "Arrb": j.arrb || "",
+      "主标签": j.mainTag,
+      "副标签": j.subTag || "—",
+      "2022发文量": j.pub22 ?? "",
+      "2023发文量": j.pub23 ?? "",
+      "2024年发文量": j.pub24 ?? "",
+      "2025年发文量": j.pub25 ?? "",
+      "2026年发文量": j.pub26 ?? "",
+      "words limited": j.wordsLimited || "",
+      "First decision": j.firstDecision ?? "",
+      "Review time": j.reviewTime ?? "",
+      "Submission to acc": j.subToAcc ?? "",
+      "Acc rate (录用率)": j.accRate != null ? Number((j.accRate / 100).toFixed(4)) : "",
+      "投稿系统": j.submissionSystem || "",
+      "出版社": j.publisher,
+      "JCR Abbreviation": j.jcrAbbr || "",
+      "Publisher": j.publisher,
+      "ISSN": j.issn || "",
+      "eISSN": j.eissn || "",
+      "Category": j.category || "EDUCATION & EDUCATIONAL RESEARCH",
+      "我的备注": NOTES[j.name] || ""
+    }));
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.json_to_sheet(rows);
+    XLSX.utils.book_append_sheet(wb, ws, "总表");
+    const fname = `Education_JCR_exported_${new Date().toISOString().slice(0,10)}.xlsx`;
+    XLSX.writeFile(wb, fname);
+    showToast(t(`已导出最新 Excel：${fname}`, `Exported Excel: ${fname}`));
+  }
+
+  // ==================== INLINE EDIT / ADD MODAL ====================
+  function openEditModal(id) {
+    const j = id != null ? DB.journals.find(x => x.id === id) : null;
+    document.getElementById("edit-modal-title").textContent = j ? t(`编辑期刊：${j.name}`, `Edit Journal: ${j.name}`) : t("新增教育学 SSCI 期刊", "Add Education SSCI Journal");
+    document.getElementById("ed-id").value = j ? String(j.id) : "";
+    document.getElementById("ed-name").value = j ? j.name : "";
+    document.getElementById("ed-arrb").value = j ? (j.arrb || "") : "";
+    document.getElementById("ed-jcrAbbr").value = j ? (j.jcrAbbr || "") : "";
+    document.getElementById("ed-jif").value = j && j.jif != null ? j.jif : "";
+    document.getElementById("ed-quartile").value = j ? (j.quartile || "Q2") : "Q2";
+    document.getElementById("ed-jci").value = j && j.jci != null ? j.jci : "";
+    document.getElementById("ed-accRate").value = j && j.accRate != null ? j.accRate : "";
+    document.getElementById("ed-mainTag").value = j ? j.mainTag : "综合教育期刊";
+    document.getElementById("ed-subTag").value = j ? (j.subTag || "") : "";
+    document.getElementById("ed-pubs").value = j ? [j.pub22??"", j.pub23??"", j.pub24??"", j.pub25??"", j.pub26??""].join(",") : "";
+    document.getElementById("ed-times").value = j ? [j.firstDecision??"", j.reviewTime??"", j.subToAcc??""].join(",") : "";
+    document.getElementById("ed-subsys").value = j ? (j.submissionSystem || "") : "";
+    document.getElementById("ed-pub").value = j ? (j.publisher || "") : "";
+    document.getElementById("ed-issn").value = j ? (j.issn || "") : "";
+    document.getElementById("ed-eissn").value = j ? (j.eissn || "") : "";
+    document.getElementById("ed-wl").value = j ? (j.wordsLimited || "") : "";
+    document.getElementById("edit-modal").classList.remove("hidden");
+  }
+  function closeEditModal() { document.getElementById("edit-modal").classList.add("hidden"); }
+
+  function saveJournalEdit(ev) {
+    ev.preventDefault();
+    const idVal = document.getElementById("ed-id").value;
+    const isNew = !idVal;
+    const j = isNew ? { id: Math.max(0, ...DB.journals.map(x => x.id)) + 1, rowId: DB.journals.length + 2, evidenceUrls: [], category: "EDUCATION & EDUCATIONAL RESEARCH" }
+                    : DB.journals.find(x => x.id === Number(idVal));
+    if (!j) return;
+    j.name = document.getElementById("ed-name").value.trim();
+    j.arrb = document.getElementById("ed-arrb").value.trim();
+    j.short = j.arrb || j.short || j.name.slice(0, 6);
+    j.jcrAbbr = document.getElementById("ed-jcrAbbr").value.trim();
+    const jifV = document.getElementById("ed-jif").value;
+    j.jif = jifV === "" ? null : Number(jifV);
+    j.jifDisplay = j.jif != null ? j.jif.toFixed(1) : "-";
+    j.quartile = document.getElementById("ed-quartile").value;
+    const jciV = document.getElementById("ed-jci").value;
+    j.jci = jciV === "" ? null : Number(jciV);
+    const accV = document.getElementById("ed-accRate").value;
+    j.accRate = accV === "" ? null : Number(accV);
+    j.accDisplay = j.accRate != null ? j.accRate + "%" : "-";
+    j.mainTag = document.getElementById("ed-mainTag").value.trim() || "综合教育期刊";
+    j.subTag = document.getElementById("ed-subTag").value.trim();
+
+    const pArr = document.getElementById("ed-pubs").value.split(",").map(s => { const t = s.trim(); if (!t) return null; return /^\d+$/.test(t) ? Number(t) : t; });
+    j.pub22 = pArr[0] ?? null; j.pub23 = pArr[1] ?? null; j.pub24 = pArr[2] ?? null; j.pub25 = pArr[3] ?? null; j.pub26 = pArr[4] ?? null;
+    j.pub25Num = typeof j.pub25 === "number" ? j.pub25 : 0;
+    j.pub26Num = typeof j.pub26 === "number" ? j.pub26 : 0;
+    j.pub4y = [j.pub22,j.pub23,j.pub24,j.pub25].filter(x => typeof x === "number").reduce((a,b)=>a+b, 0);
+    j.pub5y = j.pub4y + j.pub26Num;
+    j.growthPct = (typeof j.pub22 === "number" && j.pub22 > 0 && typeof j.pub25 === "number") ? Number(((j.pub25 - j.pub22)/j.pub22*100).toFixed(1)) : null;
+    j.trend = j.growthPct == null ? "稳健" : (j.growthPct >= 20 ? "扩刊" : (j.growthPct <= -15 ? "缩刊" : "稳健"));
+
+    const tArr = document.getElementById("ed-times").value.split(",").map(s => { const t = s.trim(); return /^\d+$/.test(t) ? Number(t) : null; });
+    j.firstDecision = tArr[0] ?? null; j.reviewTime = tArr[1] ?? null; j.subToAcc = tArr[2] ?? null;
+
+    j.submissionSystem = document.getElementById("ed-subsys").value.trim();
+    j.publisher = document.getElementById("ed-pub").value.trim();
+    j.publisherGroup = normPubGroupJS(j.publisher);
+    j.issn = document.getElementById("ed-issn").value.trim();
+    j.eissn = document.getElementById("ed-eissn").value.trim();
+    j.wordsLimited = document.getElementById("ed-wl").value.trim();
+    const wm = parseWordLimitJS(j.wordsLimited);
+    j.wlType = wm.type; j.wlMaxEst = wm.max_words_est; j.wlShort = wm.display; j.wlUnlimited = wm.unlimited;
+    j.auditStatus = isNew ? "手动新增" : "手动微调";
+    j.auditNote = `用户于 ${new Date().toISOString().slice(0,10)} 在线${isNew ? "新增" : "编辑"}`;
+
+    if (isNew) DB.journals.push(j);
+    DB.meta.totalJournals = DB.journals.length;
+    persistLocal(null);
+    closeEditModal();
+    refreshAllUI();
+    showToast(t(`已保存「${j.name}」的修改（如需跨设备同步请导出 Excel 或保存 journals_data.js）。`, `Saved changes to "${j.name}".`));
+  }
+
+  function refreshAllUI() {
+    renderHeaderAndKPI();
+    populateSelects();
+    renderScatter();
+    renderDetailCard();
+    renderTable();
+    updateSandbox();
+    renderDomains();
+    renderVersionCenter();
+  }
+
+  // ==================== BOOT ====================
+  initTheme();
+  initData();
+  applyStaticI18n();
+  refreshAllUI();
+  </script>
+</body>
+</html>
