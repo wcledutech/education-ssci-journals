@@ -86,7 +86,10 @@ def parse_word_limit(text):
         return {"type": "unknown", "max_words_est": None, "display": "未说明", "display_en": "Not specified", "unlimited": False}
     t = str(text).strip()
     tl = t.lower()
-    if any(k in tl for k in ["无限制", "无硬性", "无固定", "no strict", "no rigid", "no word limit", "no fixed", "unrestricted", "not impose a strict", "does not enforce strict"]):
+    if "不接受自由投稿" in t or "does not accept unsolicited" in tl:
+        return {"type": "invited", "max_words_est": None, "display": "仅限特邀/专题提案", "display_en": "Invited / Proposals only", "unlimited": False}
+    if any(k in tl for k in ["无限制", "无硬性", "无固定", "no strict", "no rigid", "no word limit", "no fixed", "unrestricted", "not impose a strict", "does not enforce strict",
+                             "no formal word limit", "no explicit manuscript length limit", "no explicit word limit"]):
         nums = [int(x.replace(",", "").replace(".", "")) for x in re.findall(r"\b(\d{1,2}[,.]\d{3})\b", t)]
         nums = [n for n in nums if 1500 <= n <= 25000]
         disp = f"无硬性上限（常见约 {max(nums):,} 词）" if nums else "无限制"
@@ -94,8 +97,6 @@ def parse_word_limit(text):
         return {"type": "unlimited", "max_words_est": 99999, "display": disp, "display_en": disp_en, "unlimited": True}
     if t in ("未说明", "未标注"):
         return {"type": "unknown", "max_words_est": None, "display": "未说明", "display_en": "Not specified", "unlimited": False}
-    if "不接受自由投稿" in t or "does not accept unsolicited" in tl:
-        return {"type": "invited", "max_words_est": None, "display": "仅限特邀/专题提案", "display_en": "Invited / Proposals only", "unlimited": False}
     if "已停刊" in t or "discontinued" in tl:
         return {"type": "other", "max_words_est": None, "display": "已停刊", "display_en": "Discontinued", "unlimited": False}
 
@@ -260,6 +261,38 @@ def main():
                 "verifiedAt": str(ws_a.cell(r, 14).value or ""),
             }
 
+    # Read official-site metric re-check summary if present (one row per journal)
+    official_map = {}
+    official_meta = None
+    if "官网指标复核汇总" in wb.sheetnames:
+        ws_o = wb["官网指标复核汇总"]
+        hdr = {str(ws_o.cell(1, c).value).strip(): c for c in range(1, ws_o.max_column + 1) if ws_o.cell(1, c).value}
+        def oc(r, key):
+            c = hdr.get(key)
+            return ws_o.cell(r, c).value if c else None
+        dates, upd_j, upd_f = set(), 0, 0
+        for r in range(2, ws_o.max_row + 1):
+            jn = oc(r, "Journal name")
+            if not jn:
+                continue
+            split = lambda v: [x.strip() for x in str(v or "").split(",") if x.strip()]
+            rec = {
+                "date": str(oc(r, "复核日期") or "").strip(),
+                "checked": split(oc(r, "与官网一致字段")),
+                "updated": split(oc(r, "已按官网更新字段")),
+                "notShown": split(oc(r, "官网未公布字段")),
+                "blocked": split(oc(r, "无法访问字段")),
+                "urls": [u.strip() for u in str(oc(r, "官方来源URL") or "").split("|") if u.strip().startswith("http")],
+            }
+            official_map[str(jn).strip()] = rec
+            if rec["date"]:
+                dates.add(rec["date"])
+            if rec["updated"]:
+                upd_j += 1
+                upd_f += len(rec["updated"])
+        if official_map:
+            official_meta = {"date": max(dates) if dates else "", "journals": len(official_map), "updatedJournals": upd_j, "updatedFields": upd_f}
+
     # Map header names -> 1-based column index so adding 2026年发文量 never shifts columns
     col_map = {}
     for c in range(1, ws.max_column + 1):
@@ -391,6 +424,7 @@ def main():
             "auditChanged": aud.get("changedFields", ""),
             "auditNote": aud.get("arbitration", ""),
             "evidenceUrls": aud.get("urls", []),
+            "officialCheck": official_map.get(name_s),
         })
 
     prev_data = load_previous_data()
@@ -413,13 +447,14 @@ def main():
 
     payload = {
         "meta": {
-            "version": f"{quarter_label} 双智能体全量核验版",
+            "version": f"{quarter_label} 官网指标全量复核版" if official_meta else f"{quarter_label} 双智能体全量核验版",
             "updatedAt": now.strftime("%Y-%m-%d"),
             "updatedTimestamp": now.strftime("%Y-%m-%d %H:%M:%S"),
             "nextUpdateDue": next_due,
             "sourceExcel": os.path.basename(excel_path),
             "totalJournals": len(journals),
             "auditSummary": audit_summary,
+            "officialCheck": official_meta,
         },
         "versionHistory": history,
         "journals": journals,

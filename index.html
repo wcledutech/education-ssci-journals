@@ -724,7 +724,7 @@
 
   <!-- OFFLINE LOCAL SCRIPTS (Works directly on file:// with zero CORS!) -->
   <script src="./vendor/xlsx.full.min.js"></script>
-  <script src="./journals_data.js?v=20261214_i18n"></script>
+  <script src="./journals_data.js?v=20261214_official"></script>
 
   <script>
   // ==================== STATE & STORAGE ====================
@@ -841,18 +841,39 @@
     const s = v || "JCR 2025 (2026版)";
     if (LANG !== "en") return s;
     return s
+      .replace("官网指标全量复核版", "Official-Site Verified Edition")
       .replace("双智能体全量核验版", "Verified Edition")
       .replace("季度更新版", "Quarterly Update")
       .replace("2026版", "2026 Ed.")
       .replace("空数据集", "Empty Dataset");
   }
+  const OFFICIAL_FIELD_LABELS = {
+    jif: ["影响因子", "JIF"], quartile: ["分区", "quartile"], firstDecision: ["初审周期", "first decision"],
+    reviewTime: ["外审周期", "review time"], subToAcc: ["录用周期", "submission-to-acceptance"],
+    accRate: ["录用率", "acceptance rate"], wordsLimited: ["字数限制", "word limit"],
+    submissionSystem: ["投稿系统", "submission system"], issn: ["ISSN", "ISSN"], eissn: ["eISSN", "eISSN"]
+  };
+  function tOfficialFields(list) {
+    return (list || []).map(f => (OFFICIAL_FIELD_LABELS[f] || [f, f])[LANG === "en" ? 1 : 0]).join(LANG === "en" ? ", " : "、");
+  }
+  function tOfficialCheckLine(j) {
+    const oc = j.officialCheck;
+    if (!oc || !oc.date) return "";
+    const links = (oc.urls || []).slice(0, 3).map((u, i) =>
+      `<a href="${escapeHtml(u)}" target="_blank" rel="noopener" style="color:var(--primary)">[${i + 1}]</a>`).join(" ");
+    const upd = oc.updated && oc.updated.length
+      ? t(`已按官网更新：${tOfficialFields(oc.updated)}`, `updated from official site: ${tOfficialFields(oc.updated)}`)
+      : t("各项指标与官网一致", "all metrics match the official site");
+    return `<div>${t(`官网复核（${escapeHtml(oc.date)}）：`, `Official-site check (${escapeHtml(oc.date)}): `)}${escapeHtml(upd)}${links ? " " + links : ""}</div>`;
+  }
   function tAuditLine(j) {
+    const ocLine = tOfficialCheckLine(j);
     if (LANG !== "en") {
-      return j.auditNote ? `<div>核验备注：${escapeHtml(j.auditNote.slice(0, 140))}${j.auditNote.length>140?'…':''}</div>` : "";
+      return (j.auditNote ? `<div>核验备注：${escapeHtml(j.auditNote.slice(0, 140))}${j.auditNote.length>140?'…':''}</div>` : "") + ocLine;
     }
     const ch = j.auditChanged && j.auditChanged !== "无" ? j.auditChanged : "";
-    if (!j.auditStatus && !ch) return "";
-    return `<div>Verification: ${ch ? `Updated (${escapeHtml(ch)})` : "Verified · No changes"}</div>`;
+    if (!j.auditStatus && !ch) return ocLine;
+    return `<div>Verification: ${ch ? `Updated (${escapeHtml(ch)})` : "Verified · No changes"}</div>` + ocLine;
   }
   function applyStaticI18n() {
     document.documentElement.lang = LANG === "en" ? "en" : "zh-CN";
@@ -1916,6 +1937,13 @@
         <div><span class="muted">${t("下次建议更新：", "Next Due: ")}</span><b class="mono" style="color:var(--primary)">${escapeHtml(meta.nextUpdateDue || '-')}</b></div>
         <div><span class="muted">${t("收录期刊总数：", "Total Journals: ")}</span><b class="mono">${DB.journals.length}${t(" 本", "")}</b></div>
       </div>
+      ${meta.officialCheck && meta.officialCheck.date ? `
+        <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--card-border); font-size:12px">
+          <b>${t("官网指标全量复核：", "Official-site metric re-check: ")}</b>
+          <span class="muted">${t(
+            `${escapeHtml(meta.officialCheck.date)} 逐刊比对出版社官网，${meta.officialCheck.journals} 刊已复核，其中 ${meta.officialCheck.updatedJournals} 刊共 ${meta.officialCheck.updatedFields} 项指标按官网更新（详见 Excel《官网指标复核日志》）。`,
+            `${escapeHtml(meta.officialCheck.date)} — ${meta.officialCheck.journals} journals checked against publisher sites; ${meta.officialCheck.updatedFields} values in ${meta.officialCheck.updatedJournals} journals updated (see the Excel sheet 官网指标复核日志).`)}</span>
+        </div>` : ""}
       ${DB.versionHistory && DB.versionHistory.length ? `
         <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--card-border); font-size:12px">
           <b>${t("最近季度同步记录：", "Recent Quarterly Syncs:")}</b>
@@ -1966,7 +1994,10 @@
   function parseWordLimitJS(text) {
     if (!text || !String(text).trim()) return { type: "unknown", max_words_est: null, display: "未说明", unlimited: false };
     const t = String(text).trim(), tl = t.toLowerCase();
-    if (/无限制|无硬性|无固定|no strict|no rigid|no word limit|no fixed|unrestricted/i.test(tl)) {
+    if (/不接受自由投稿|does not accept unsolicited/i.test(tl)) {
+      return { type: "invited", max_words_est: null, display: "仅限特邀/专题提案", unlimited: false };
+    }
+    if (/无限制|无硬性|无固定|no strict|no rigid|no word limit|no fixed|unrestricted|no formal word limit|no explicit (manuscript length|word) limit/i.test(tl)) {
       return { type: "unlimited", max_words_est: 99999, display: "无限制", unlimited: true };
     }
     const tn = t.replace(/(\d)[,.](\d{3})\b/g, "$1$2");

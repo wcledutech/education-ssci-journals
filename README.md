@@ -21,6 +21,7 @@ This project provides an interactive, offline-capable bibliometrics dashboard an
   3. 智能选刊与 5 维权重模拟器（Weighted Journal Selector）
   4. 14 大子领域全景对比与一键钻取（14 Subfields Overview）
   5. 季度更新与版本中心（支持拖拽新版 `.xlsx` 离线解析更新、导出最新 Excel 与快照回滚）
+- **官网指标全量复核 / Official-Site Re-check (2026-12-14)**：逐刊比对 268 本期刊的出版社官网（Sage / T&F / Elsevier / Wiley / Springer / OUP / Emerald / Cambridge 等），覆盖 JIF、审稿周期、录用率、字数限制、投稿系统与 ISSN；每项修改均经独立智能体二次复核后才写入，完整证据（来源 URL 与官网原文摘录）见 Excel《官网指标复核日志》与《官网指标复核汇总》。
 - **一键中/英文双语切换 / One-Click Bilingual Toggle**：右上角 `[A|文]` 按钮支持中文界面（期刊名保持英文）与纯英文界面无缝切换，并支持深色/浅色双主题。
 
 ---
