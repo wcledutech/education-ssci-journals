@@ -1715,8 +1715,10 @@
         <td><span class="pill ${Q_PILL[j.quartile]||''}">${j.quartile}</span></td>
         <td class="num mono">${j.jci != null ? j.jci.toFixed(2) : '-'}</td>
         <td style="white-space:nowrap">
-          <span class="pill pill-purple">${escapeHtml(tTag(j.mainTag))}</span>
-          ${j.subTag ? `<span class="pill" style="margin-left:3px">${escapeHtml(tTag(j.subTag))}</span>` : ""}
+          <div style="display:flex; flex-direction:column; align-items:flex-start; gap:4px">
+            <span class="pill pill-purple">${escapeHtml(tTag(j.mainTag))}</span>
+            ${j.subTag ? `<span class="pill">${escapeHtml(tTag(j.subTag))}</span>` : ""}
+          </div>
         </td>
         <td class="num" style="white-space:nowrap">
           <div class="pubgrid">
