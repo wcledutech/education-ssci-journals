@@ -268,7 +268,6 @@
       <div class="header-top">
         <div style="min-width:0; flex:1">
           <div class="flex-wrap">
-            <span class="pill pill-blue" id="meta-version-pill">JCR 2025 (2026版)</span>
             <span class="pill pill-green" id="meta-freshness-pill">数据核验时间：2026-12-14</span>
           </div>
           <h1 class="header-title" id="main-title">教育学 268 本 SSCI 期刊：多维指标监测与智能选刊系统</h1>
@@ -1035,7 +1034,6 @@
   function renderHeaderAndKPI() {
     const J = DB.journals;
     const meta = DB.meta || {};
-    document.getElementById("meta-version-pill").textContent = tVersion(meta.version || "JCR 2025 (2026版)");
 
     const fp = document.getElementById("meta-freshness-pill");
     fp.className = "pill pill-green";
