@@ -203,6 +203,14 @@
     /* Sparkbars */
     .spark { display: inline-flex; align-items: flex-end; gap: 2px; height: 22px; vertical-align: middle; }
     .spark-bar { width: 6px; border-radius: 2px 2px 0 0; background: var(--primary); opacity: .82; }
+    /* Fixed 4-slot grid for the table's publication column: 2025 | 2026 YTD | 2022–26 bars | growth.
+       Header and every row use the same template so each year's bar lines up vertically. */
+    .pubgrid { display: inline-grid; grid-template-columns: 40px 40px 38px 50px; column-gap: 8px; align-items: end; vertical-align: middle; text-align: right; }
+    .pubgrid .spark { width: 38px; }
+    .pubgrid .spark-bar.missing { height: 2px !important; background: var(--muted) !important; opacity: .3; }
+    .pubgrid-head { align-items: center; font-size: 11px; }
+    .pubgrid-head > span { cursor: pointer; white-space: nowrap; }
+    .pubgrid-head > span.center { text-align: center; }
 
     /* Chart tooltip */
     #chart-tooltip {
@@ -438,7 +446,15 @@
                 <th class="sortable" onclick="sortTable('quartile')"><span data-zh="分区" data-en="Quartile">分区</span> <span id="sort-quartile"></span></th>
                 <th class="sortable num" onclick="sortTable('jci')">JCI <span id="sort-jci"></span></th>
                 <th data-zh="研究方向 (主/副标签)" data-en="Research Field (Main / Sub)">研究方向 (主/副标签)</th>
-                <th class="sortable num" onclick="sortTable('pub25Num')"><span data-zh="2025发文 & 趋势" data-en="2025/26 Vol & Trend">2025发文 &amp; 趋势</span> <span id="sort-pub25Num"></span></th>
+                <th class="sortable num" style="white-space:nowrap">
+                  <div class="muted" style="font-size:11px; text-align:center; margin-bottom:2px" data-zh="发文量 & 趋势" data-en="Volume & Trend">发文量 &amp; 趋势</div>
+                  <div class="pubgrid pubgrid-head">
+                    <span onclick="sortTable('pub25Num')">2025<span id="sort-pub25Num"></span></span>
+                    <span onclick="sortTable('pub26Num')" style="color:var(--success)"><span data-zh="2026至今" data-en="2026 YTD">2026至今</span><span id="sort-pub26Num"></span></span>
+                    <span class="center muted">22–26</span>
+                    <span onclick="sortTable('growthPct')"><span data-zh="增速" data-en="Growth">增速</span><span id="sort-growthPct"></span></span>
+                  </div>
+                </th>
                 <th class="sortable num" onclick="sortTable('firstDecision')"><span data-zh="初审(天)" data-en="1st Dec(d)">初审(天)</span> <span id="sort-firstDecision"></span></th>
                 <th class="sortable num" onclick="sortTable('reviewTime')"><span data-zh="外审(天)" data-en="Review(d)">外审(天)</span> <span id="sort-reviewTime"></span></th>
                 <th class="sortable num" onclick="sortTable('subToAcc')"><span data-zh="录用(天)" data-en="Sub→Acc(d)">录用(天)</span> <span id="sort-subToAcc"></span></th>
@@ -1675,10 +1691,13 @@
 
     const tbody = document.getElementById("table-body");
     tbody.innerHTML = rows.map((j, idx) => {
-      const has26 = j.pub26 !== undefined && j.pub26 !== null && j.pub26 !== "";
-      const pVals = (has26 ? [j.pub22, j.pub23, j.pub24, j.pub25, j.pub26] : [j.pub22, j.pub23, j.pub24, j.pub25]).map(x => typeof x === "number" ? x : 0);
-      const pMax = Math.max(1, ...pVals);
-      const spark = `<span class="spark" title="2022:${tPubVal(j.pub22)} | 2023:${tPubVal(j.pub23)} | 2024:${tPubVal(j.pub24)} | 2025:${tPubVal(j.pub25)}${has26 ? ' | ' + t('2026至今:', '2026 YTD:') + j.pub26 : ''}">${pVals.map((v,i) => `<span class="spark-bar" style="height:${Math.max(3, Math.round(v/pMax*20))}px; background:${i===4?'var(--success)':(i===3?'var(--primary)':'var(--muted)')}"></span>`).join("")}</span>`;
+      const has26 = typeof j.pub26 === "number";
+      // Always 5 slots (2022–2026) so every year's bar sits in the same column on every row
+      const pRaw = [j.pub22, j.pub23, j.pub24, j.pub25, j.pub26];
+      const pMax = Math.max(1, ...pRaw.filter(x => typeof x === "number"));
+      const spark = `<span class="spark" title="2022:${tPubVal(j.pub22)} | 2023:${tPubVal(j.pub23)} | 2024:${tPubVal(j.pub24)} | 2025:${tPubVal(j.pub25)} | ${t('2026至今:', '2026 YTD:')}${tPubVal(j.pub26)}">${pRaw.map((v,i) => typeof v === "number"
+        ? `<span class="spark-bar" style="height:${Math.max(3, Math.round(v/pMax*20))}px; background:${i===4?'var(--success)':(i===3?'var(--primary)':'var(--muted)')}"></span>`
+        : `<span class="spark-bar missing"></span>`).join("")}</span>`;
       const gColor = j.growthPct == null ? "var(--muted)" : (j.growthPct >= 20 ? "var(--success)" : (j.growthPct <= -15 ? "var(--error)" : "var(--muted)"));
       const isFav = FAVS.has(j.name);
       const inCmp = COMPARE_IDS.includes(j.id);
@@ -1700,9 +1719,12 @@
           ${j.subTag ? `<span class="pill" style="margin-left:3px">${escapeHtml(tTag(j.subTag))}</span>` : ""}
         </td>
         <td class="num" style="white-space:nowrap">
-          <span class="mono" style="font-weight:600; margin-right:5px">${j.pub25 != null ? j.pub25 : '-'}${has26 ? `<span style="color:var(--success)">/${j.pub26}</span>` : ''}</span>
-          ${spark}
-          <span class="mono" style="font-size:11px; color:${gColor}; margin-left:4px">${j.growthPct != null ? (j.growthPct>=0?'+':'')+j.growthPct+'%' : ''}</span>
+          <div class="pubgrid">
+            <span class="mono" style="font-weight:600">${typeof j.pub25 === "number" ? j.pub25 : '-'}</span>
+            <span class="mono" style="font-weight:600; color:var(--success)">${has26 ? j.pub26 : '-'}</span>
+            ${spark}
+            <span class="mono" style="font-size:11px; color:${gColor}">${j.growthPct != null ? (j.growthPct>=0?'+':'')+j.growthPct+'%' : '-'}</span>
+          </div>
         </td>
         <td class="num mono" style="color:${j.firstDecision!=null && j.firstDecision<=14 ? 'var(--success)' : 'inherit'}">${j.firstDecision != null ? j.firstDecision : '-'}</td>
         <td class="num mono">${j.reviewTime != null ? j.reviewTime : '-'}</td>
