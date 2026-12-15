@@ -739,7 +739,7 @@
 
   <!-- OFFLINE LOCAL SCRIPTS (Works directly on file:// with zero CORS!) -->
   <script src="./vendor/xlsx.full.min.js"></script>
-  <script src="./journals_data.js?v=20261214_official"></script>
+  <script src="./journals_data.js?v=20261215_wlfix2"></script>
 
   <script>
   // ==================== STATE & STORAGE ====================
@@ -2027,7 +2027,7 @@
     if (/不接受自由投稿|does not accept unsolicited/i.test(tl)) {
       return { type: "invited", max_words_est: null, display: "仅限特邀/专题提案", unlimited: false };
     }
-    if (/无限制|无硬性|无固定|no strict|no rigid|no word limit|no fixed|unrestricted|no formal word limit|no explicit (manuscript length|word) limit/i.test(tl)) {
+    if (/无限制|无硬性|无固定|未设正文字数限制|未规定硬性|未设硬性|no strict|no rigid|no word limit|no fixed|unrestricted|no formal word limit|no explicit (manuscript length|word) limit/i.test(tl)) {
       return { type: "unlimited", max_words_est: 99999, display: "无限制", unlimited: true };
     }
     const tn = t.replace(/(\d)[,.](\d{3})\b/g, "$1$2");

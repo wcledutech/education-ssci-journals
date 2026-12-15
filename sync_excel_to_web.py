@@ -89,8 +89,10 @@ def parse_word_limit(text):
     if "不接受自由投稿" in t or "does not accept unsolicited" in tl:
         return {"type": "invited", "max_words_est": None, "display": "仅限特邀/专题提案", "display_en": "Invited / Proposals only", "unlimited": False}
     if any(k in tl for k in ["无限制", "无硬性", "无固定", "no strict", "no rigid", "no word limit", "no fixed", "unrestricted", "not impose a strict", "does not enforce strict",
-                             "no formal word limit", "no explicit manuscript length limit", "no explicit word limit"]):
-        nums = [int(x.replace(",", "").replace(".", "")) for x in re.findall(r"\b(\d{1,2}[,.]\d{3})\b", t)]
+                             "no formal word limit", "no explicit manuscript length limit", "no explicit word limit",
+                             "未设正文字数限制", "未规定硬性", "未设硬性"]):
+        t_head = re.split(r"(?:abstract|摘要|brief report|short report|rapid communication|comment|book review|书评|短评|notes)", t, maxsplit=1, flags=re.I)[0]
+        nums = [int(x.replace(",", "").replace(".", "")) for x in re.findall(r"(?<!\d)(\d{1,2}[,.]\d{3})(?!\d)", t_head)]
         nums = [n for n in nums if 1500 <= n <= 25000]
         disp = f"无硬性上限（常见约 {max(nums):,} 词）" if nums else "无限制"
         disp_en = f"No strict cap (~{max(nums):,} words)" if nums else "No strict limit"
@@ -100,7 +102,7 @@ def parse_word_limit(text):
     if "已停刊" in t or "discontinued" in tl:
         return {"type": "other", "max_words_est": None, "display": "已停刊", "display_en": "Discontinued", "unlimited": False}
 
-    t_norm = re.sub(r"(\d)[,.](\d{3})\b", r"\1\2", t)
+    t_norm = re.sub(r"(\d)[,.](\d{3})(?!\d)", r"\1\2", t)
     t_main = re.split(r"(?:abstract|摘要|brief report|short report|rapid communication|comment|book review|书评|短评|notes)", t_norm, maxsplit=1, flags=re.I)[0]
     if not re.search(r"\d", t_main):
         t_main = t_norm
@@ -124,15 +126,29 @@ def parse_word_limit(text):
         mx = max(word_vals)
         mn = min(word_vals) if len(word_vals) > 1 and min(word_vals) < mx else None
         incl, incl_en = "", ""
-        if any(k in tl for k in ["excluding ref", "excl. ref", "不含参考", "不包括参考"]):
+
+        def ref_rule(txt):
+            """'excl' / 'incl' / None for how references are counted in txt."""
+            low = txt.lower()
+            if re.search(r"是否(?:包含|含|包括)", txt):
+                return "undecided"
+            if any(k in low for k in ["excluding ref", "excl. ref", "不含参考", "不包括参考", "参考文献与正文分开"]) or re.search(r"不(?:含|包含|包括)[^；;。）)\d]*参考文献", txt):
+                return "excl"
+            if any(k in low for k in ["including ref", "incl. ref", "inclusive", "含参考", "包含参考", "全含", "包括所有"]) or re.search(r"(?:含|包括)[^；;。）)\d]*参考文献", txt):
+                return "incl"
+            return None
+
+        # The main-article clause decides first (e.g. LLT: articles incl. refs, research syntheses excl. refs)
+        rule = ref_rule(t_main) or ref_rule(t)
+        if rule == "excl":
             incl, incl_en = " (不含文献)", " (excl. refs)"
-        elif any(k in tl for k in ["including ref", "incl. ref", "inclusive", "含参考", "包含参考", "全含", "包括所有"]):
+        elif rule == "incl":
             incl, incl_en = " (含文献)", " (incl. refs)"
         disp = f"{mn:,}–{mx:,} 词{incl}" if mn else f"≤ {mx:,} 词{incl}"
         disp_en = f"{mn:,}–{mx:,} words{incl_en}" if mn else f"≤ {mx:,} words{incl_en}"
         return {"type": "words", "max_words_est": mx, "display": disp, "display_en": disp_en, "unlimited": False}
 
-    m_pages = re.findall(r"(\d{1,2})\s*(?:–|-|to|至|~)?\s*(\d{1,2})?\s*(?:double-spaced\s+|standard\s+|total\s+|A4\s+)?(?:pages?|页)", t_main, re.I)
+    m_pages = re.findall(r"(\d{1,2})\s*(?:–|-|to|至|~)?\s*(\d{1,2})?\s*(?:double-spaced\s+(?:manuscript\s+)?|manuscript\s+|standard\s+|total\s+|A4\s+)?(?:pages?|页)", t_main, re.I)
     page_vals = []
     for a, b in m_pages:
         if a and 5 <= int(a) <= 80:
